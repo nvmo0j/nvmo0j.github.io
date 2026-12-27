@@ -2,3 +2,6 @@
 Icon
 assets/Jasmine_Jacobs_Resume.pdf
 assets/*[Rr]esume*.pdf
+node_modules/
+agent/.dev.vars
+agent/.wrangler/

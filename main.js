@@ -15,9 +15,9 @@ const CONTENT = {
     favoriteBoba: "", // e.g. "brown sugar milk tea, 50% sweet"
   },
 
-  // Optional: point this at your own AI endpoint later to make the chat a real LLM.
-  // It gets POST { messages: [{role, content}] } and should return { reply: "..." }.
-  // Leave "" to use the built-in replies below (works on GitHub Pages, no keys needed).
+  // The AI version of me: paste the worker URL here after deploying agent/
+  // (see agent/README.md), e.g. "https://jasmine-ai.<you>.workers.dev".
+  // Leave "" to use the scripted replies below (no server or keys needed).
   agentEndpoint: "",
 
   funFacts: [
@@ -507,14 +507,22 @@ function agent() {
     return { intent: best, text: render(pick([].concat(best.say))) };
   };
 
-  // optional real-AI mode: if CONTENT.agentEndpoint is set, ask it first
-  const askRemote = async (msg) => {
+  // real-AI mode: if CONTENT.agentEndpoint is set, the AI version of me
+  // (agent/persona.md + Claude) answers. If it's unset, slow, or down, the
+  // scripted replies above take over so the chat never breaks.
+  const askRemote = async () => {
     if (!CONTENT.agentEndpoint) return null;
     try {
-      ctx.history.push({ role: "user", content: msg });
-      const r = await fetch(CONTENT.agentEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: ctx.history.slice(-12) }) });
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
+      const r = await fetch(CONTENT.agentEndpoint, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: ctx.history.slice(-12) }), signal: ctrl.signal,
+      });
+      clearTimeout(timer);
+      if (!r.ok) return null;
       const j = await r.json();
-      if (j.reply) { ctx.history.push({ role: "assistant", content: j.reply }); return j.reply; }
+      return typeof j.reply === "string" && j.reply.trim() ? j.reply.trim() : null;
     } catch (e) { console.warn("agent endpoint failed, using built-in replies", e); }
     return null;
   };
@@ -529,13 +537,15 @@ function agent() {
     const typing = bubble("me", "");
     typing.classList.add("typing");
     $(".bubble-msg", typing).innerHTML = "<i></i><i></i><i></i>";
-    const remote = askRemote(msg);
+    ctx.history.push({ role: "user", content: msg });
+    const remote = askRemote();
     const res = think(msg);
     const remoteText = await remote;
     const text = remoteText || res?.text;
-    await sleep(reduceMotion ? 0 : 450 + Math.min((text || "").length * 9, 1400));
+    if (!remoteText) await sleep(reduceMotion ? 0 : 450 + Math.min((text || "").length * 9, 1400));
     typing.remove();
     if (text) {
+      ctx.history.push({ role: "assistant", content: text });
       bubble("me", text);
       if (res?.intent) ctx.last = res.intent.id;
       chips(res?.next || res?.intent?.next || ["fun fact", "help"]);

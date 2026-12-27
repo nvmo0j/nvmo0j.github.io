@@ -593,7 +593,7 @@ const PINS = [
   { id: "google", board: "career era", tags: ["photos", "career"], img: G("google-nyc"), title: "visiting google nyc ✦",
     detail: { h: "google <em>nyc</em>", p: "visiting Google’s New York office. yes, i took the neon-sign picture." } },
   { id: "maze", board: "about me", tags: ["photos", "about", "fun"], img: G("corn-maze"), title: "corn maze season 🌽",
-    detail: { h: "corn maze <em>season</em>", p: "fall, a corn maze, and the date stamp to prove it. off-screen me is just as fun as on-screen me." } },
+    detail: { h: "corn maze <em>season</em>", p: "fall, a corn maze, and the date stamp to prove it. trying to have as much fun as possible my senior yr!" } },
   { id: "rider", board: "apps i built", tags: ["apps", "swift", "ios"], img: RR(1), badge: "5.0★ app store", title: "Rider Report: an iOS app for CTA riders",
     detail: { h: "rider <em>report</em>", media: "phone",
       p: "An iOS app for Chicago CTA riders to share live updates and safety reports, built with Everyone Can Code Chicago (2024–25), my first shipped app. I built the real-time map view in SwiftUI + Firestore with location filtering and one-tap 911, redesigned the Firestore data model, fixed the bugs behind most crashes, and made the App Store screenshots you’re swiping.",
@@ -1028,12 +1028,12 @@ const BRAIN = [
   [/bny|bank|pipeline|summer|intern/, "summer ’26 i interned at BNY in pittsburgh: a Python pipeline cleaning 740K+ vulnerability records a week, plus BNYConnect, an AI coworker-matching prototype."],
   [/research|matrix|matrices|math|commut/, "i checked all 256 pairs of 2×2 binary matrices: only 32.03% commute. i guessed under 25%, so i was wrong in a fun way."],
   [/hire|hiring|job|hunt|role|resume|available|grad/, `yes! i’m looking for SWE, data and AI roles for 2027. email me at ${EMAIL} 💌`],
-  [/girls who code|gwc|club|lead|president/, "i’m president of Girls Who Code at Penn State 💜 workshops, mentorship and a lot of pizza."],
+  [/girls who code|gwc|club|lead|president/, "i’m president of Girls Who Code at Penn State ✿ workshops, mentorship and a lot of pizza."],
   [/skill|language|stack|python|java|sql/, "python (pandas, numpy), swift/swiftui, java, c/c++ and sql, plus firebase, docker and gitlab ci/cd."],
   [/database|sql|tours|431|coursework|schema/, "for CMPSC 431W i designed We Are Tours: a 15-table 3NF database for a tour company, 10 SQL queries and a Java JDBC app. it’s on my github!"],
   [/school|penn|class|major|minor|study/, "CS major, math minor at Penn State. i graduate in May 2027."],
-  [/build|make|project|working on/, "i build things people actually use: a transit app, data pipelines, AI tools, and right now a raspberry pi 5 project 👀"],
-  [/\b(hi|hey|hello|yo)\b/, "hey! 🌼 what do you want to know?"],
+  [/build|make|project|working on/, "i build things people actually use: a transit app, data pipelines, AI tools, and right now a ios menu bar project + hardwaree 👀"],
+  [/\b(hi|hey|hello|yo)\b/, "hey! 🤗 what do you want to know?"],
 ];
 const scripted = (m) => (BRAIN.find(([re]) => re.test(m.toLowerCase())) || [, `good question! i’m the scripted version of me, so try rider report, BNY, my research or whether i’m job hunting. or ask the real me: ${EMAIL}`])[1];
 async function remote(history) {

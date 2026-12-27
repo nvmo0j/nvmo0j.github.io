@@ -1,0 +1,19 @@
+name = "jasmine-ai"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# lets worker.js `import PERSONA from "./persona.md"` as plain text
+[[rules]]
+type = "Text"
+globs = ["**/*.md"]
+fallthrough = true
+
+# 20 messages per minute per visitor, so nobody can run up your bill
+[[ratelimits]]
+name = "CHAT_LIMIT"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 20
+  period = 60
