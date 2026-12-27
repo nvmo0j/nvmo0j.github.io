@@ -43,9 +43,10 @@ Then open <http://localhost:8000>. You'll need an internet connection, since thr
 ## What's where
 
 ```
-index.html   page content
-styles.css   layout, colors, and CSS 3D
-main.js      3D scenes, chat, and interactions
+index.html   pinboard homepage (all-in-one HTML/CSS/JS)
+3d.html      the original 3D site
+styles.css   3D site layout, colors, and CSS 3D
+main.js      3D site scenes, chat, and interactions
 assets/      photos, app screenshots, and the preview image
 ```
 
