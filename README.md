@@ -1,4 +1,4 @@
-# ✸✸✸✸ jasmine's portfolio ✸✸✸✸
+# jasmine's portfolio ✸
 
 An interactive portfolio with a 3D jasmine flower, a chat in my own voice, and a shelf of little creatures guarding my projects.
 
