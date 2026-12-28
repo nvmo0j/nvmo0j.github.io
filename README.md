@@ -11,6 +11,8 @@ My portfolio is a pinboard: every project, job, class and photo is a pin you can
 - **Save pins to your board**, give it a name, and send it to me. It's like a shopping cart for things you liked.
 - **Open the Rider Report pin** and swipe the 3D iPhone through [Rider Report](https://apps.apple.com/us/app/rider-report-a-cta-train-app/id6738873627), the CTA safety app I helped launch on the App Store. The pitch deck pin has all 14 slides we presented.
 - **Pick a question in the SQL console** to watch a real query from my [We Are Tours](https://github.com/nvmo0j/we_are_tours) database project type itself out.
+- **Play my hardware final.** The reaction game pin follows the same rules as the breadboard version I wired from logic chips. Open it to see a video of the real one.
+- **Break my parser.** Pick a small program and see the tokens and verdicts recorded from the lexer, parser and type checker I wrote in Python.
 - **Run my research.** The matrix pin multiplies all 256 pairs of 2×2 binary matrices in your browser and counts how many commute (82, or 32.03%).
 - **Press ⌘K** (Ctrl+K on Windows) to search pins and run commands, or hit **</>** for dark dev mode.
 - **Type `help` in the terminal pin**, or ask jasmine.ai about my projects and internships.

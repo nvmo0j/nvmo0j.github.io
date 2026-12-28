@@ -222,7 +222,7 @@ img{display:block;max-width:100%}
 .big{font-family:var(--display);font-weight:700;font-size:64px;letter-spacing:-.05em;line-height:1;text-align:center;margin-top:10px}
 
 /* ───── your board (drawer) ───── */
-.drawer{position:fixed;top:0;right:0;bottom:0;z-index:120;width:min(460px,100vw);background:#fff;box-shadow:-20px 0 60px rgba(0,0,0,.2);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:120;width:min(460px,100vw);background:#fff;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
 .drawer.on{transform:none}
 .dscrim{position:fixed;inset:0;z-index:115;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s}
 .dscrim.on{opacity:1;pointer-events:auto}
@@ -365,6 +365,33 @@ body.view-boards .grid,body.view-boards .chips,body.view-boards .empty,body.view
 .sql .tech{margin:0 12px 12px;display:inline-block;background:#1c2a55;color:#b9caff;border-radius:999px;padding:4px 10px;font-size:11px}
 .sql .tech:empty{display:none}
 
+/* reaction game */
+.game{background:#0f5a3c linear-gradient(#ffffff0d 1px,transparent 1px) 0 0/14px 14px;color:#eafff3;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:14px;cursor:default;width:100%}
+.game .gh1{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:11.5px}
+.game .leds{display:flex;gap:8px;justify-content:center;background:#08301f;border-radius:12px;padding:14px 8px 10px;text-align:center}
+.game .leds .gap{width:4px}
+.game .leds i{display:block;width:22px;height:22px;border-radius:50%;margin:0 auto 6px;background:#17452f;transition:background .08s,box-shadow .08s}
+.game .leds small{font-family:var(--mono);font-size:10px;color:#a9d8bf}
+.game i.q.on{background:#7cc4ff;box-shadow:0 0 14px #7cc4ff}.game i.g.on{background:#5dff9b;box-shadow:0 0 16px #5dff9b}.game i.r.on{background:#ff5a52;box-shadow:0 0 16px #ff5a52}
+.game .gmsg{font-size:13px;line-height:1.35;min-height:36px;text-align:center}
+.game .go{border:0;border-radius:14px;background:#fff;color:#0c3b2a;font-weight:800;font-size:18px;padding:15px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.game .go:active{transform:scale(.97)}
+.game .modes{display:flex;gap:6px;align-items:center}
+.game .modes button{border:1px solid #ffffff55;background:none;color:#eafff3;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600}
+.game .modes button.on{background:#eafff3;color:#0c3b2a}
+.game .score{margin-left:auto;font-family:var(--display);font-size:26px}
+.media.stack{flex-direction:column;gap:18px}
+.media .game{max-width:420px}
+.media .vid{width:auto;max-width:100%;max-height:520px;border-radius:18px;background:#000}
+
+/* parser */
+.lexer pre{min-height:0}
+.lexer .toks{display:flex;flex-wrap:wrap;gap:4px;padding:2px 12px 10px}
+.lexer .toks i{font-style:normal;font-size:9.5px;background:#1c2a55;color:#b9caff;border-radius:5px;padding:2px 5px;animation:fade .3s both}
+.lexer .vd{border-top:1px solid #26315a;padding:11px 12px 13px;font-family:var(--ui);font-size:13px;line-height:1.45;color:#fff}
+.lexer .vd .ok{color:#8dff9f}.lexer .vd .no{color:#ff8f8a}
+.lexer .vd code{display:block;margin-top:6px;font-family:var(--mono);font-size:10.5px;color:#8f9bc4;word-break:break-word}
+
 /* live github */
 .gh{background:#0d1117;color:#e6edf3;border-radius:18px;padding:14px;font-size:12.5px;display:flex;flex-direction:column;gap:10px}
 .gh .hd{display:flex;align-items:center;gap:8px;font-weight:700}
@@ -397,6 +424,8 @@ body.view-boards .grid,body.view-boards .chips,body.view-boards .empty,body.view
 .cmdk .row.on i{background:rgba(255,255,255,.18)}
 .cmdk .row.on small{color:rgba(255,255,255,.7)}
 .cmdk .foot{padding:10px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+.drawer.on{box-shadow:-20px 0 60px rgba(0,0,0,.2)}
 
 /* message sheet */
 .msg{position:fixed;inset:0;z-index:450;background:rgba(10,14,30,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:center;padding:16px;animation:fade .15s}
@@ -447,6 +476,12 @@ body.dev .pin:hover .card{box-shadow:0 0 0 1px rgba(122,162,255,.5),0 0 24px rgb
   .pin{margin-bottom:14px}
   .quote p{font-size:28px}.hire p{font-size:26px}.gen p{font-size:32px}.stat .n{font-size:38px}
   .face{padding:14px}
+  .grid .game{padding:12px}
+  .grid .game .leds{gap:4px;padding:12px 4px 8px}
+  .grid .game .leds .gap{width:0}
+  .grid .game .leds i{width:18px;height:18px}
+  .grid .game .leds small{font-size:8.5px}
+  .grid .game .modes button{padding:6px 9px}
   .chips{justify-content:flex-start}
   .scrim{padding:0 0 40px}
   .closeup{grid-template-columns:minmax(0,1fr);border-radius:0 0 28px 28px;min-height:0}
@@ -463,7 +498,7 @@ body.dev .pin:hover .card{box-shadow:0 0 0 1px rgba(122,162,255,.5),0 0 24px rgb
 <body>
 
 <header class="top">
-  <button class="logo" aria-label="back to top" onclick="scrollTo({top:0,behavior:'smooth'})">
+  <button class="logo" id="logo" aria-label="home: show all pins">
     <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#fff" stroke="#1f3a7a" stroke-width="5"><ellipse cx="50" cy="26" rx="14" ry="24"/><ellipse cx="50" cy="26" rx="14" ry="24" transform="rotate(72 50 50)"/><ellipse cx="50" cy="26" rx="14" ry="24" transform="rotate(144 50 50)"/><ellipse cx="50" cy="26" rx="14" ry="24" transform="rotate(216 50 50)"/><ellipse cx="50" cy="26" rx="14" ry="24" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="10" fill="#ffd36e"/></svg>
   </button>
   <button class="tab on" data-tab="home">home</button>
@@ -493,10 +528,10 @@ body.dev .pin:hover .card{box-shadow:0 0 0 1px rgba(122,162,255,.5),0 0 24px rgb
 </section>
 
 <nav class="chips" id="chips" aria-label="filter pins"></nav>
-<div class="bfilter" id="bfilter"><button class="btn dark" id="bclear">board: <span></span> ✕</button></div>
+<div class="bfilter" id="bfilter"><button class="btn dark" id="bclear" aria-label="clear filter and show all pins"><span></span> &nbsp;✕ show all pins</button></div>
 <main class="grid" id="grid"></main>
 <section class="boards" id="boards" aria-label="jasmine's boards"></section>
-<div class="empty" id="empty"><b>no pins for “<span id="eq"></span>”</b>try swift, data, research, photos or hire</div>
+<div class="empty" id="empty"><b>no pins for “<span id="eq"></span>”</b>try swift, data, research, photos or hire<br><button class="btn dark" id="eall" style="margin-top:14px">show all pins</button></div>
 
 <div class="dscrim" id="dscrim"></div>
 <aside class="drawer" id="drawer" aria-label="your board">
@@ -599,6 +634,15 @@ const PINS = [
       p: "An iOS app for Chicago CTA riders to share live updates and safety reports, built with Everyone Can Code Chicago (2024–25), my first shipped app. I built the real-time map view in SwiftUI + Firestore with location filtering and one-tap 911, redesigned the Firestore data model, fixed the bugs behind most crashes, and made the App Store screenshots you’re swiping.",
       stats: [["5.0★", "app store"], ["−40%", "refresh latency"], ["−25%", "crash rate"]],
       links: [["App Store ↗", "https://apps.apple.com/us/app/rider-report-a-cta-train-app/id6738873627"], ["🔒 request code access", `mailto:${EMAIL}?subject=Access%20to%20Rider%20Report%20code`]] } },
+  { id: "ghc", board: "career era", tags: ["photos", "career", "community", "conference"], img: G("grace-hopper"), badge: "fully funded scholar", title: "grace hopper celebration ’24 ✦",
+    detail: { h: "grace hopper <em>celebration</em>", p: "i went to the 2024 Grace Hopper Celebration as an AnitaB.org scholar. they fully funded my trip: conference ticket, hotel and food.",
+      stats: [["ticket", "covered"], ["stay", "covered"], ["food", "covered"]] } },
+  { id: "game", board: "hardware lab", tags: ["hardware", "coursework", "school", "fun", "game"], kind: "game", badge: "CMPEN 270", title: "play my final hardware project",
+    detail: { h: "reaction time <em>game</em>", video: "assets/coursework/reaction-game.mp4", poster: "assets/coursework/reaction-game.jpg",
+      p: "my final design project for CMPEN 270, built from logic chips on a breadboard with no code. a 3-bit synchronous counter loops through eight states while two LEDs call out safe and danger zones. hit react on green, never on red. this version follows the same easy and hard mode rules as the board; scoring and the speed-up are extra.",
+      stats: [["3", "JK flip-flops"], ["8", "states"], ["2", "game modes"]],
+      list: ["worked out the truth tables, K-maps and state diagram by hand before wiring anything", "reused spare gates across the logic to get by with one less chip", "toughest bug: floating preset and clear pins on the flip-flops. tying them high fixed it"],
+      foot: "the video is the real board running both modes (no sound)." } },
   { id: "term", board: "tech", tags: ["code", "fun", "skills"], kind: "term", title: "try typing help",
     detail: { h: "jasmine <em>terminal</em>", p: "a tiny shell that knows about me. try whoami, skills, projects, hire or help.", media: "term" } },
   { id: "chat", board: "about me", tags: ["about", "ai", "fun"], kind: "chat", title: "ask jasmine.ai anything",
@@ -616,6 +660,8 @@ const PINS = [
     detail: { h: "how often does <em>AB = BA?</em>", media: "lab",
       p: "Matrix multiplication usually isn’t commutative. So how often does AB = BA if you check every 2×2 matrix with entries in {0, 1}? That’s 16 matrices and 256 ordered pairs. I tested all of them in Python with NumPy. My hypothesis was under 25%. Pick two, or run all 256.",
       foot: "mentored by Robert A. Zambanini, Jr. · penn state" } },
+  { id: "present", board: "research", tags: ["research", "photos", "math"], img: G("presenting-research"), title: "explaining AB = BA to a fellow student", rel: "matrix",
+    detail: { h: "presenting my <em>research</em>", p: "poster 13 was mine. i walked another student through how often matrices commute, laptop in hand. this photo of it ended up framed on a wall." } },
   { id: "fit", board: "about me", tags: ["photos", "about"], img: G("mirror-selfie"), title: "fit check ✓",
     detail: { h: "fit <em>check</em>", p: "study break! gray tee, black pants, lace phone case. the only way to survive exams." } },
   { id: "palette", board: "about me", tags: ["design", "fun"], kind: "palette", title: "my palette (tap to copy a color)",
@@ -649,14 +695,24 @@ const PINS = [
     detail: { h: "10 questions, <em>10 queries</em>", p: "every question i asked the We Are Tours database, with the exact SQL from my repo. pick one.", links: [["queries.sql on github ↗", "https://github.com/nvmo0j/we_are_tours/blob/HEAD/sql/queries.sql"]] } },
   { id: "gh", board: "tech", tags: ["code", "github", "live", "tech"], kind: "gh", title: "live from my github",
     detail: { h: "live from <em>github</em>", p: "pulled from GitHub’s public API when you open this page: my recent pushes, an activity grid, and my repos.", links: [["github.com/nvmo0j ↗", "https://github.com/nvmo0j"]] } },
+  { id: "parser", board: "school", tags: ["code", "python", "coursework", "school", "compilers"], kind: "lexer", title: "my parser, catching bad code",
+    detail: { h: "a parser with <em>opinions</em>", p: "for CMPSC 461 i wrote a lexer, a recursive-descent parser and a type checker in Python for a small teaching language. pick a program: the tokens and verdicts are recorded from my actual code.",
+      list: ["turns source text into tokens, then into a syntax tree", "keeps a stack of scopes so variables only live inside their block", "rejects type mistakes, like doing math on a Boolean"] } },
+  { id: "story-hw", board: "hardware lab", tags: ["hardware", "coursework", "school", "photos", "story"], kind: "story", title: "idea pin: from one chip to a whole game", rel: "game", cover: "assets/coursework/decoder-board.jpg",
+    slides: [
+      { img: "assets/coursework/first-circuit.jpg", k: "01 · lab one", t: "one OR gate, one battery. the light came <em>on</em>." },
+      { img: "assets/coursework/decoder-board.jpg", k: "02 · leveling up", t: "a decoder, four chips and a lot more jumper wire." },
+      { img: "assets/coursework/reaction-game.jpg", k: "03 · the final", t: "a playable reaction game. it’s <em>pinned here</em> too, go try it." } ],
+    detail: { p: "my CMPEN 270 semester in three breadboards." } },
   { id: "classes", board: "school", tags: ["school", "coursework", "math", "code"], kind: "classes", title: "classes that shaped me",
-    detail: { h: "classes i’ve <em>taken</em>", p: "data structures & algorithms, systems programming, computer organization & design, linear algebra, probability, database management, and programming & computation. CS major, math minor." } },
+    detail: { h: "classes i’ve <em>taken</em>", p: "CS major, math minor. here’s some of what i made along the way.",
+      list: ["<b>databases</b> (CMPSC 431W): We Are Tours, a 15-table database with a Java app", "<b>digital design</b> (CMPEN 270): logic gates, multiplexers, decoders, CMOS and the reaction game", "<b>programming languages</b> (CMPSC 461): lexer, parser and type checker in Python", "<b>java labs</b>: a Swing pie chart of operating systems and a small powers calculator", "<b>intro python</b> (CMPSC 131): file handling, sets and simple statistics", "also: data structures & algorithms, systems programming, computer organization, linear algebra and probability"] } },
   { id: "hire", board: "about me", tags: ["hire", "about", "career"], kind: "hire", title: "available may 2027 ✦",
     detail: { h: "let’s <em>talk</em>", p: "i’m looking for software engineering, data and AI roles: 2027 new grad and internships. if a few of these pins felt like a good find, send me your board.",
       links: [["email me", `mailto:${EMAIL}`], ["linkedin ↗", LINKEDIN], ["github ↗", "https://github.com/nvmo0j"]] } },
 ];
 const byId = Object.fromEntries(PINS.map((p) => [p.id, p]));
-const CHIPS = ["all", "apps", "coursework", "data", "research", "ai", "photos", "leadership", "code", "fun", "hire"];
+const CHIPS = ["all", "apps", "coursework", "data", "research", "ai", "photos", "leadership", "code", "hardware", "fun", "hire"];
 
 /* ═════════ pin faces ═════════ */
 const tex = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -682,11 +738,16 @@ hits = <span class="f">sum</span>((a@b == b@a).<span class="f">all</span>()
     case "gen": return `<div class="face gen" style="min-height:260px"><small>ai prototype</small><p>BNY<br>Connect</p><small>embeddings · built with devin</small></div>`;
     case "pi": return `<div class="face pi"><small>now building</small><div class="board"><span class="led"></span><i style="left:12px;top:12px;width:40px;height:28px"></i><i style="left:62px;top:14px;width:22px;height:22px;background:#333"></i><i style="left:12px;bottom:10px;width:120px;height:8px;background:#e8c33a"></i><i style="right:12px;bottom:12px;width:30px;height:26px"></i></div><b style="font-family:var(--display);font-size:22px;letter-spacing:-.03em">raspberry pi 5</b><small>status: it’s a surprise ✦</small></div>`;
     case "job": return `<div class="face job"${p.dark ? ' style="background:#111;color:#c6ff9a;border:0;font-family:var(--mono)"' : ""}><small>${p.job[1]}</small><h4>${p.job[0]}</h4><ul>${p.job[2].map((x) => `<li>${x}</li>`).join("")}</ul></div>`;
-    case "classes": return `<div class="face classes"><small>penn state · cs + math minor</small><div class="tags">${["data structures & algorithms", "systems programming", "linear algebra", "probability", "databases", "computer organization"].map((t) => `<span>${t}</span>`).join("")}</div></div>`;
+    case "classes": return `<div class="face classes"><small>penn state · cs + math minor</small><div class="tags">${["data structures & algorithms", "systems programming", "linear algebra", "probability", "databases", "digital design", "programming languages", "computer organization"].map((t) => `<span>${t}</span>`).join("")}</div></div>`;
     case "story": return `<div class="story-face" style="background-image:url(${p.cover || p.slides[0].img})"><div class="bars">${p.slides.map(() => "<i></i>").join("")}</div><span class="tagp">▶ idea pin · ${p.slides.length} pages</span><b>${p.title.replace("idea pin: ", "")}</b></div>`;
     case "chat": return `<div class="chat" data-stop><div class="hd"><i></i>jasmine.ai</div><div class="log"><div class="b bot">hi! i’m jasmine.ai 🌼 ask me about my projects, internships or research.</div></div><div class="sugg">${["what do you build?", "tell me about BNY", "are you job hunting?"].map((x) => `<button type="button">${x}</button>`).join("")}</div><form><input aria-label="ask jasmine.ai" placeholder="ask me something…" autocomplete="off"><button aria-label="send">↑</button></form></div>`;
     case "sql": return `<div class="sql" data-stop><div class="hd"><i></i><i></i><i></i><span>we_are_tours / queries.sql</span></div><div class="qs"></div><div class="q"></div><pre></pre><span class="tech"></span></div>`;
     case "gh": return `<div class="gh"><div class="hd"><span class="dot"></span>live · github.com/nvmo0j<small>fetching…</small></div><div class="cal"></div><ul class="ev"><li>loading my latest pushes…</li></ul><ul class="repos"></ul><div class="foot"></div></div>`;
+    case "game": return `<div class="game" data-stop><div class="gh1"><span>reaction game</span><span class="best"></span></div>
+      <div class="leds">${["Q2", "Q1", "Q0"].map((l) => `<div><i class="q"></i><small>${l}</small></div>`).join("")}<div class="gap"></div><div><i class="g"></i><small>safe</small></div><div><i class="r"></i><small>danger</small></div></div>
+      <div class="gmsg" aria-live="polite">hit react on green. never on red.</div>
+      <button class="go">start</button><div class="modes"><button data-m="0" class="on">easy</button><button data-m="1">hard</button><b class="score">0</b></div></div>`;
+    case "lexer": return `<div class="sql lexer" data-stop><div class="hd"><i></i><i></i><i></i><span>parser.py</span></div><div class="qs"></div><pre></pre><div class="toks"></div><div class="vd"></div></div>`;
     case "hire": return `<div class="face hire" style="min-height:230px"><small>open to work</small><p>2027 new grad · <em>swe, data, ai</em></p><button class="pinbtn" style="color:var(--accent)">send me your board →</button></div>`;
   }
 }
@@ -702,7 +763,24 @@ function pinEl(p, i, small) {
 
 /* ═════════ grid, search, chips ═════════ */
 const grid = $("#grid"), q = $("#q");
-let order = PINS.map((p) => p.id), chip = "all";
+let order = PINS.map((p) => p.id), chip = "all", tagFilter = null;
+/* filters: one at a time (chip, #tag or board) plus search; home, the logo and browser Back clear them all */
+function clearFilters() { q.value = ""; chip = "all"; tagFilter = boardFilter = null; }
+function syncFilters() {
+  const label = tagFilter ? "#" + tagFilter : boardFilter ? "board: " + boardFilter : "";
+  $("#bfilter span").textContent = label; $("#bfilter").classList.toggle("on", !!label);
+  $$(".chip").forEach((x) => x.classList.toggle("on", !label && x.dataset.c === chip)); filter();
+}
+function filterBy(kind, v) {
+  clearFilters(); kind === "tag" ? (tagFilter = v) : (boardFilter = v); setView("created"); syncFilters();
+  history.pushState(null, "", location.pathname); $("#chips").scrollIntoView({ behavior: "smooth" });
+}
+function goHome(scroll = true) {
+  closePin(true); closeStory(true); openBoard(false); clearFilters(); setView("created");
+  order = PINS.map((p) => p.id); $$(".tab").forEach((x) => x.classList.toggle("on", x.dataset.tab === "home"));
+  render(); syncFilters(); if (location.hash) history.replaceState(null, "", location.pathname);
+  if (scroll) scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+}
 function render() {
   grid.innerHTML = "";
   order.forEach((id, i) => grid.appendChild(pinEl(byId[id], i)));
@@ -713,24 +791,23 @@ function filter() {
   let shown = 0;
   $$(".pin", grid).forEach((el) => {
     const p = byId[el.dataset.id], hay = (p.title + " " + p.tags.join(" ") + " " + p.board + " " + (p.detail?.p || "")).toLowerCase();
-    const ok = (chip === "all" || p.tags.includes(chip)) && (!t || hay.includes(t)) && (!boardFilter || p.board === boardFilter);
+    const ok = (chip === "all" || p.tags.includes(chip)) && (!tagFilter || p.tags.includes(tagFilter)) && (!t || hay.includes(t)) && (!boardFilter || p.board === boardFilter);
     el.hidden = !ok; if (ok) shown++;
   });
   $("#empty").style.display = shown ? "none" : "block"; $("#eq").textContent = q.value || chip;
 }
 $("#chips").innerHTML = CHIPS.map((c) => `<button class="chip${c === "all" ? " on" : ""}" data-c="${c}">${c}</button>`).join("");
-$("#chips").onclick = (e) => { const b = e.target.closest(".chip"); if (!b) return; chip = b.dataset.c; $$(".chip").forEach((x) => x.classList.toggle("on", x === b)); filter(); };
+$("#chips").onclick = (e) => { const b = e.target.closest(".chip"); if (!b) return; const c = b.dataset.c === chip ? "all" : b.dataset.c; clearFilters(); chip = c; syncFilters(); };
+$("#logo").onclick = $("#eall").onclick = () => goHome();
+addEventListener("popstate", () => { if (!location.hash) goHome(false); });
 q.addEventListener("input", filter);
 addEventListener("keydown", (e) => { if (e.key === "/" && document.activeElement.tagName !== "INPUT" && !document.activeElement.isContentEditable) { e.preventDefault(); q.focus(); } });
 (() => { // rotating search placeholder
   const ideas = ["swift", "data pipelines", "AB = BA", "girls who code", "raspberry pi", "hire"]; let k = 0;
   const set = () => (q.placeholder = `search jasmine’s pins… try “${ideas[k++ % ideas.length]}”`); set(); setInterval(set, 2600);
 })();
-$$(".tab").forEach((t) => (t.onclick = () => {
-  $$(".tab").forEach((x) => x.classList.toggle("on", x === t));
-  order = t.dataset.tab === "shuffle" ? [...order].sort(() => Math.random() - .5) : PINS.map((p) => p.id);
-  render(); if (t.dataset.tab === "shuffle") { toast("fresh shuffle ✦"); setTimeout(() => { t.classList.remove("on"); $$(".tab")[0].classList.add("on"); }, 1200); }
-}));
+$('[data-tab="home"]').onclick = () => goHome();
+$('[data-tab="shuffle"]').onclick = () => { goHome(); order = [...order].sort(() => Math.random() - .5); render(); toast("fresh shuffle ✦"); };
 
 /* ═════════ saving + your board ═════════ */
 const saved = new Set(store.get("saved", []));
@@ -790,8 +867,10 @@ function heart(el) { const h = document.createElement("span"); h.className = "bu
 function share(p) { const url = location.href.split("#")[0] + "#" + p.id; navigator.clipboard?.writeText(url).catch(() => {}); toast("link copied ↗"); }
 function liveBits(root) {
   $$(".chat", root).forEach(chatBits);
-  $$(".sql", root).forEach(sqlBits);
+  $$(".sql:not(.lexer)", root).forEach(sqlBits);
   $$(".gh", root).forEach(ghBits);
+  $$(".game", root).forEach(gameBits);
+  $$(".lexer", root).forEach(lexBits);
   // terminal
   $$(".term", root).forEach((t) => { const out = $(".out", t), inp = $("input", t);
     t.onclick = () => inp.focus({ preventScroll: true });
@@ -820,10 +899,10 @@ const TERM = {
   help: "commands: whoami · skills · projects · school · hire · dev · sudo · clear",
   whoami: "jasmine jacobs · cs @ penn state · math minor · class of 2027",
   skills: "python (pandas, numpy) · swift/swiftui · java · c/c++ · sql\nfirebase · supabase · docker · gitlab ci/cd · linux",
-  projects: "rider-report/  we_are_tours/  bny-pipeline/  bnyconnect/  ab=ba/  ???-pi5/",
+  projects: "rider-report/  we_are_tours/  reaction-game/  parser/  bny-pipeline/  bnyconnect/  ab=ba/  ???-pi5/",
   school: "penn state · computer science · math minor · may 2027",
   hire: `yes please ✦ ${EMAIL}`,
-  sudo: "nice try 😅", "sudo hire jasmine": "permission granted ✓ " + EMAIL, ls: "rider-report/  we_are_tours/  bny-pipeline/  bnyconnect/  ab=ba/  ???-pi5/", dev: "toggling dev mode… ✓",
+  sudo: "nice try 😅", "sudo hire jasmine": "permission granted ✓ " + EMAIL, ls: "rider-report/  we_are_tours/  reaction-game/  parser/  bny-pipeline/  bnyconnect/  ab=ba/  ???-pi5/", dev: "toggling dev mode… ✓",
 };
 
 /* matrix helpers */
@@ -848,7 +927,7 @@ function openPin(id, keepHash) {
   else media = `<div style="width:100%;max-width:420px">${face(p)}</div>`;
   const related = PINS.filter((x) => x.id !== p.id && x.id !== p0.id && (x.rel === p.id || p.rel === x.id || x.tags.some((t) => p.tags.includes(t)))).slice(0, 8);
   scrim.innerHTML = `<button class="close" aria-label="close">←</button><button class="navp l" aria-label="previous pin">‹</button><button class="navp r" aria-label="next pin">›</button>
-    <div class="closeup"><div class="media">${media}</div>
+    <div class="closeup"><div class="media${d.video ? " stack" : ""}">${media}${d.video ? `<video class="vid" src="${d.video}" poster="${d.poster}" controls muted playsinline preload="none" aria-label="${tex(p.title)}: video of the real board"></video>` : ""}</div>
       <div class="info"><div class="bar"><button class="icon hrt" aria-label="like">♡</button><button class="icon shr" aria-label="copy link">↗</button><span class="sp"></span><span style="font-weight:600;font-size:14px">${p.board} ▾</span><button class="btn ${saved.has(p.id) ? "dark" : "red"}" data-save="${p.id}">${saved.has(p.id) ? "saved" : "save"}</button></div>
         <h2>${d.h}</h2><p>${d.p}</p>
         ${d.stats ? `<div class="stats">${d.stats.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("")}</div>` : ""}
@@ -867,7 +946,7 @@ function openPin(id, keepHash) {
   $("[data-save]", scrim).onclick = (e) => toggleSave(p, $(".media", scrim));
   $(".hrt", scrim).onclick = () => { $(".hrt", scrim).textContent = "♥"; $(".hrt", scrim).style.color = "var(--accent)"; pop(1.5); };
   $(".shr", scrim).onclick = () => share(p);
-  $$("[data-tag]", scrim).forEach((b) => (b.onclick = () => { closePin(); q.value = b.dataset.tag; filter(); $("#chips").scrollIntoView({ behavior: "smooth" }); }));
+  $$("[data-tag]", scrim).forEach((b) => (b.onclick = () => { closePin(); filterBy("tag", b.dataset.tag); }));
   if (d.media === "phone") phone(scrim); if (d.media === "lab") lab(scrim);
   if (d.media === "deck") { $(".closeup", scrim).classList.add("wide"); deck(scrim); }
   if (!keepHash) history.replaceState(null, "", "#" + p.id);
@@ -935,7 +1014,7 @@ function lab(w) {
 
 /* ═════════ boards tab ═════════ */
 const TINTS = ["#f3e9e4", "#e8eef6", "#efe9f7", "#f6f1e1", "#e7f2ea"];
-const LITE = new Set(["term", "chat", "matrix", "music", "palette", "check", "sql", "gh"]);
+const LITE = new Set(["term", "chat", "matrix", "music", "palette", "check", "sql", "gh", "game", "lexer"]);
 const thumb = (p) => p.img || p.cover || p.slides?.find((x) => x.img)?.img || null;
 let boardFilter = null, curPin = null;
 const MONO = "font-family:var(--mono)", SERIF = "font-family:var(--serif)", DISP = "font-family:var(--display);font-weight:700";
@@ -952,6 +1031,8 @@ const TILE = {
   gen: ["linear-gradient(135deg,#cfe8ff,#ffd3e4)", "#1d3c8a", `<span style="${SERIF};font-style:italic;font-size:21px;line-height:.9">BNY<br>Connect</span>`],
   pi: ["#b9f0b0", "#14421a", `<b style="font-size:15px">pi 5 ✦</b>`],
   classes: ["#fff6ec", "#111", `<b style="font-size:11.5px;line-height:1.4">dsa · systems<br>linear algebra</b>`],
+  game: ["#0c3b2a", "#7dffb0", `<span style="font-size:24px;letter-spacing:4px">●<span style="color:#ff5f57">●</span></span>`],
+  lexer: ["#0f1730", "#7aa2ff", `<span style="${MONO};font-size:12px">VAR ID<br>COLON</span>`],
   hire: ["#1f3a7a", "#fff", `<span style="${DISP};font-size:18px">’27 ✦</span>`],
 };
 function tile(p, big) {
@@ -972,8 +1053,8 @@ function drawBoards() {
 }
 function setView(v) { document.body.classList.toggle("view-boards", v === "boards"); $$(".ptabs button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); }
 $$(".ptabs button").forEach((b) => (b.onclick = () => setView(b.dataset.v)));
-$("#boards").onclick = (e) => { const c = e.target.closest(".bcard"); if (!c) return; boardFilter = c.dataset.b; $("#bfilter span").textContent = boardFilter; $("#bfilter").classList.add("on"); setView("created"); filter(); $("#chips").scrollIntoView({ behavior: "smooth" }); };
-$("#bclear").onclick = () => { boardFilter = null; $("#bfilter").classList.remove("on"); filter(); };
+$("#boards").onclick = (e) => { const c = e.target.closest(".bcard"); if (!c) return; filterBy("board", c.dataset.b); };
+$("#bclear").onclick = () => { clearFilters(); syncFilters(); };
 $("#sugg2").onclick = (e) => { const b = e.target.closest("[data-add]"); if (b) toggleSave(byId[b.dataset.add], b); };
 
 /* step through pins in the closeup (skips idea pins, which open their own viewer) */
@@ -1024,6 +1105,9 @@ function closeStory(instant) {
    AI version of me answers. Until then (or if it's down) the scripted brain does. */
 const AGENT_ENDPOINT = "";
 const BRAIN = [
+  [/hardware|breadboard|circuit|chip|game|270/, "for CMPEN 270 i built a reaction time game out of logic chips: a 3-bit counter, JK flip-flops and two LEDs, no code. there’s a playable version pinned here!"],
+  [/grace|hopper|ghc|anita|conference/, "i went to the 2024 Grace Hopper Celebration as a fully funded AnitaB.org scholar ✦"],
+  [/parser|compiler|lexer|461/, "i wrote a lexer, parser and type checker in Python for CMPSC 461. there’s a pin where you can watch it catch bad code."],
   [/rider|app\b|ios|swift|cta|train/, "Rider Report! an iOS app for chicago CTA riders. i built the live map in SwiftUI + Firestore, and it’s 5.0★ on the App Store."],
   [/bny|bank|pipeline|summer|intern/, "summer ’26 i interned at BNY in pittsburgh: a Python pipeline cleaning 740K+ vulnerability records a week, plus BNYConnect, an AI coworker-matching prototype."],
   [/research|matrix|matrices|math|commut/, "i checked all 256 pairs of 2×2 binary matrices: only 32.03% commute. i guessed under 25%, so i was wrong in a fun way."],
@@ -1108,6 +1192,37 @@ function sqlBits(el) {
   const io = new IntersectionObserver((es) => { if (es[0].isIntersecting && !started) { type(0); io.disconnect(); } }, { threshold: .3 }); io.observe(el);
 }
 
+/* ═════════ reaction game: same rules as the breadboard ═════════
+   3-bit counter 0–7. easy: green 0–3, red 4 · hard: green 6–7, red 2–3 */
+const zone = (hard, n) => hard ? (n >= 6 ? "g" : n === 2 || n === 3 ? "r" : "") : (n <= 3 ? "g" : n === 4 ? "r" : "");
+function gameBits(el) {
+  let hard = 0, n = 0, on = false, score = 0, hit = false, ms = 800, timer = 0;
+  const qs = $$(".q", el), g = $(".g", el), r = $(".r", el), msg = $(".gmsg", el), go = $(".go", el), best = () => store.get("game" + hard, 0);
+  const draw = () => { qs.forEach((x, i) => x.classList.toggle("on", !!((n >> (2 - i)) & 1))); const z = zone(hard, n); g.classList.toggle("on", z === "g"); r.classList.toggle("on", z === "r"); $(".score", el).textContent = score; $(".best", el).textContent = "best " + best(); };
+  const stop = (m) => { on = false; clearTimeout(timer); go.textContent = "play again"; msg.textContent = m; if (score > best()) { store.set("game" + hard, score); msg.textContent = m + " new best!"; if (score >= 5) confetti(go.getBoundingClientRect()); } draw(); };
+  const tick = () => { if (!el.isConnected) return; n = (n + 1) % 8; hit = false; if (n === 0) ms = Math.max(300, ms * .88); draw(); timer = setTimeout(tick, ms); };
+  const start = () => { clearTimeout(timer); on = true; score = 0; n = hard ? 0 : 5; hit = false; ms = hard ? 620 : 800; go.textContent = "react!"; msg.textContent = "it speeds up every loop…"; draw(); timer = setTimeout(tick, ms); };
+  go.onclick = () => { if (!on) return start(); const z = zone(hard, n);
+    if (z === "g") { if (!hit) { hit = true; score++; pop(1 + score * .03); msg.textContent = "safe! +1"; draw(); } }
+    else { pop(.5); stop(z === "r" ? "danger zone! you scored " + score + "." : "no light on, too early! you scored " + score + "."); } };
+  $(".modes", el).onclick = (e) => { const b = e.target.closest("button"); if (!b) return; clearTimeout(timer); on = false; hard = +b.dataset.m; score = 0; n = 0; $$(".modes button", el).forEach((x) => x.classList.toggle("on", x === b));
+    go.textContent = "start"; msg.textContent = hard ? "hard: green only on 6 and 7." : "hit react on green. never on red."; draw(); };
+  draw();
+}
+
+/* ═════════ parser demo: tokens + verdicts recorded from my CMPSC 461 code ═════════ */
+const LEX = [["countdown", "var n : Integer := 3;\nwhile n > 0 loop\n  Put(n);\n  n := n - 1;\nend loop;", ["VAR", "IDENTIFIER", "COLON", "INTEGER_TYPE", "ASSIGN", "INTEGER", "SEMICOLON", "WHILE", "IDENTIFIER", "GREATER", "INTEGER", "LOOP", "PUT", "LEFT_PAREN", "IDENTIFIER", "RIGHT_PAREN", "SEMICOLON", "IDENTIFIER", "ASSIGN", "IDENTIFIER", "SUBTRACT", "INTEGER", "SEMICOLON", "END", "LOOP", "SEMICOLON", "EOF"], true, "Block([Decl(Identifier(n), Type(Integer), Integer(3)), WhileLoop(Comparison(Identifier(n), >, Integer(0)), Block([Put(Identifier(n)), Assign(Identifier(n), Term([Identifier(n), Integer(1)], [-]))]))])"], ["type mix-up", "var cool : Boolean := True;\ncool := cool + 1;", ["VAR", "IDENTIFIER", "COLON", "BOOLEAN_TYPE", "ASSIGN", "TRUE", "SEMICOLON", "IDENTIFIER", "ASSIGN", "IDENTIFIER", "ADD", "INTEGER", "SEMICOLON", "EOF"], false, "you can’t do math on a Boolean"], ["undeclared", "score := 10;", ["IDENTIFIER", "ASSIGN", "INTEGER", "SEMICOLON", "EOF"], false, "score was never declared"], ["out of scope", "var go : Boolean := True;\nif go then\n  var x : Integer := 7;\nend if;\nx := 8;", ["VAR", "IDENTIFIER", "COLON", "BOOLEAN_TYPE", "ASSIGN", "TRUE", "SEMICOLON", "IF", "IDENTIFIER", "THEN", "VAR", "IDENTIFIER", "COLON", "INTEGER_TYPE", "ASSIGN", "INTEGER", "SEMICOLON", "END", "IF", "SEMICOLON", "IDENTIFIER", "ASSIGN", "INTEGER", "SEMICOLON", "EOF"], false, "x only exists inside the if block"]];
+function lexBits(el) {
+  const show = (j) => { const [, code, toks, ok, note] = LEX[j];
+    $$(".qs button", el).forEach((b, k) => b.classList.toggle("on", k === j));
+    $("pre", el).innerHTML = tex(code).replace(/\b(var|while|loop|end|if|then|Put)\b/g, '<span class="kw">$1</span>').replace(/\b(Integer|Boolean|True)\b/g, '<span class="str">$1</span>').replace(/\b(\d+)\b/g, '<span class="num">$1</span>');
+    $(".toks", el).innerHTML = toks.map((t, i) => `<i style="animation-delay:${i * 28}ms">${t}</i>`).join("");
+    $(".vd", el).innerHTML = ok ? `<b class="ok">✓ valid</b><code>${tex(note)}</code>` : `<b class="no">✗ rejected</b> ${tex(note)}`; };
+  $(".qs", el).innerHTML = LEX.map((x, j) => `<button data-j="${j}">${x[0]}</button>`).join("");
+  $(".qs", el).onclick = (e) => { const b = e.target.closest("button"); if (b) { show(+b.dataset.j); pop(LEX[+b.dataset.j][3] ? 1.5 : .7); } };
+  show(1);
+}
+
 /* ═════════ live github ═════════ */
 let ghPromise = null;
 function ghLoad() {
@@ -1155,6 +1270,8 @@ const COMMANDS = () => [
   ["flip through the pitch deck", "▶", "deck", () => openPin("pitch")],
   ["run all 256 matrix pairs", "∑", "lab", () => { openPin("matrix"); setTimeout(() => $(".scrim .runall")?.click(), 350); }],
   ["type out a SQL query", "⌗", "sql", () => { closePin(true); const s = $('.pin[data-id="sql"]'); s?.scrollIntoView({ behavior: "smooth", block: "center" }); }],
+  ["home: show all pins", "⌂", "", () => goHome()],
+  ["play the reaction game", "●", "game", () => openPin("game")],
   ["shuffle the pins", "✦", "", () => $('[data-tab="shuffle"]').click()],
   ["open your board", "♡", "", () => openBoard(true)],
   ["see all boards", "▦", "", () => { closePin(true); setView("boards"); $(".ptabs").scrollIntoView({ behavior: "smooth" }); }],
