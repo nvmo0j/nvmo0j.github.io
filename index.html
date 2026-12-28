@@ -522,7 +522,6 @@ body.dev .pin:hover .card{box-shadow:0 0 0 1px rgba(122,162,255,.5),0 0 24px rgb
     <a class="btn" href="mailto:jasminejacobs11@icloud.com">message</a>
     <a class="btn" href="https://www.linkedin.com/in/jasmine-jacobs-2ab8342bb/" target="_blank" rel="noopener">linkedin ↗</a>
     <a class="btn" href="https://github.com/nvmo0j" target="_blank" rel="noopener">github ↗</a>
-    <a class="btn" href="3d.html" title="the original three.js version of this site">3D version ✦</a>
   </div>
   <div class="ptabs" role="tablist"><button class="on" data-v="created" role="tab">created</button><button data-v="boards" role="tab">boards</button></div>
 </section>
@@ -680,7 +679,10 @@ const PINS = [
     detail: { h: "the <em>poster</em>", p: "32.03% of pairs commute: 82 out of 256. my hypothesis (under 25%) was wrong, which was the fun part." } },
   { id: "conn", board: "tech", tags: ["ai", "career", "python"], kind: "gen", title: "BNYConnect: AI that matches coworkers", rel: "bny",
     detail: { h: "BNY<em>Connect</em>", p: "an AI prototype that matches employees by embedding-based similarity across skills, hobbies and mentorship goals. i prompt-engineered Devin, an autonomous coding agent, to build the first version through GitLab CI/CD." } },
-  { id: "bean", board: "career era", tags: ["photos", "career"], img: G("bean-chicago"), title: "the bean at night, chicago",
+  { id: "spark", board: "career era", tags: ["photos", "career", "community"], img: G("spark-group"), badge: "discover × capital one", title: "finding my spark @ discover ✦", rel: "bean",
+    detail: { h: "sophomore <em>spark</em>", extra: G("spark-friends"), extraAlt: "Jasmine with five other SPARK students", p: "three days at Discover in Riverwoods for the Sophomore SPARK program, meeting students from all over the country. Capital One was taking over Discover around the time i visited, so you’ll see me mention both.",
+      foot: "second photo: from Discover’s careers site." } },
+  { id: "bean", board: "career era", tags: ["photos", "career"], img: G("bean-chicago"), title: "the bean at night, chicago", rel: "spark",
     detail: { h: "the bean, <em>chicago</em>", p: "exploring chicago at night with other college students in the Discover × Capital One Sophomore SPARK program.", links: [["more in my linkedin post ↗", LINKEDIN + "recent-activity/all/"]] } },
   { id: "pi", board: "tech", tags: ["hardware", "code", "fun"], kind: "pi", title: "now building: raspberry pi 5 ??",
     detail: { h: "now <em>building</em>", p: "a Raspberry Pi 5 project: a tiny computer you can wire things to. part hardware, part code, fully a surprise for now. pin this and check back." } },
@@ -927,7 +929,7 @@ function openPin(id, keepHash) {
   else media = `<div style="width:100%;max-width:420px">${face(p)}</div>`;
   const related = PINS.filter((x) => x.id !== p.id && x.id !== p0.id && (x.rel === p.id || p.rel === x.id || x.tags.some((t) => p.tags.includes(t)))).slice(0, 8);
   scrim.innerHTML = `<button class="close" aria-label="close">←</button><button class="navp l" aria-label="previous pin">‹</button><button class="navp r" aria-label="next pin">›</button>
-    <div class="closeup"><div class="media${d.video ? " stack" : ""}">${media}${d.video ? `<video class="vid" src="${d.video}" poster="${d.poster}" controls muted playsinline preload="none" aria-label="${tex(p.title)}: video of the real board"></video>` : ""}</div>
+    <div class="closeup"><div class="media${d.video || d.extra ? " stack" : ""}">${media}${d.extra ? `<img src="${d.extra}" alt="${tex(d.extraAlt)}">` : ""}${d.video ? `<video class="vid" src="${d.video}" poster="${d.poster}" controls muted playsinline preload="none" aria-label="${tex(p.title)}: video of the real board"></video>` : ""}</div>
       <div class="info"><div class="bar"><button class="icon hrt" aria-label="like">♡</button><button class="icon shr" aria-label="copy link">↗</button><span class="sp"></span><span style="font-weight:600;font-size:14px">${p.board} ▾</span><button class="btn ${saved.has(p.id) ? "dark" : "red"}" data-save="${p.id}">${saved.has(p.id) ? "saved" : "save"}</button></div>
         <h2>${d.h}</h2><p>${d.p}</p>
         ${d.stats ? `<div class="stats">${d.stats.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("")}</div>` : ""}
@@ -1105,6 +1107,7 @@ function closeStory(instant) {
    AI version of me answers. Until then (or if it's down) the scripted brain does. */
 const AGENT_ENDPOINT = "";
 const BRAIN = [
+  [/spark|discover|capital one/, "i did Discover’s Sophomore SPARK program, three days in Riverwoods, around when Capital One was taking over. the photos are pinned here ✦"],
   [/hardware|breadboard|circuit|chip|game|270/, "for CMPEN 270 i built a reaction time game out of logic chips: a 3-bit counter, JK flip-flops and two LEDs, no code. there’s a playable version pinned here!"],
   [/grace|hopper|ghc|anita|conference/, "i went to the 2024 Grace Hopper Celebration as a fully funded AnitaB.org scholar ✦"],
   [/parser|compiler|lexer|461/, "i wrote a lexer, parser and type checker in Python for CMPSC 461. there’s a pin where you can watch it catch bad code."],
@@ -1277,7 +1280,6 @@ const COMMANDS = () => [
   ["see all boards", "▦", "", () => { closePin(true); setView("boards"); $(".ptabs").scrollIntoView({ behavior: "smooth" }); }],
   ["message jasmine", "✉", "email", () => openMsg()],
   ["copy email address", "⧉", "", () => { navigator.clipboard?.writeText(EMAIL).catch(() => {}); toast("copied " + EMAIL); }],
-  ["visit the 3D version of this site", "✦", "three.js", () => (location.href = "3d.html")],
   ["open github", "↗", "", () => window.open("https://github.com/nvmo0j", "_blank", "noopener")],
   ["open linkedin", "↗", "", () => window.open(LINKEDIN, "_blank", "noopener")],
   ["throw confetti", "🎉", "", () => confetti()],

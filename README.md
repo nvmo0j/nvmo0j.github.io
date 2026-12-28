@@ -36,10 +36,6 @@ My portfolio is a pinboard: every project, job, class and photo is a pin you can
 - **Fails gracefully.** If GitHub's API is down, the GitHub pin says so instead of breaking.
 - **Motion is optional.** The site respects the reduced-motion setting on your device.
 
-## The 3D version
-
-The first version of this site, with a 3D jasmine flower and a shelf of glowing creatures built in three.js, is still live at [nvmo0j.github.io/3d.html](https://nvmo0j.github.io/3d.html).
-
 ## Run it locally
 
 ```bash
@@ -54,7 +50,7 @@ Then open <http://localhost:8000>.
 
 ```
 index.html   the pinboard (HTML, CSS and JavaScript in one file)
-3d.html      the original 3D site
+3d.html      an older 3D version, kept for reference
 styles.css   3D site layout, colors, and CSS 3D
 main.js      3D site scenes, chat, and interactions
 pins/        redirects old /pins links to the homepage
