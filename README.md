@@ -1,28 +1,31 @@
 # jasmine's portfolio ✸
 
-My portfolio runs around a little computer: my work opens up around it in big, overlapping folders, and jasmine vines tie it all together.
+My portfolio runs around a little computer: scroll once and everything else is in one folder with five tabs.
 
 **[Visit the live site → nvmo0j.github.io](https://nvmo0j.github.io)**
 
 [![Preview of Jasmine Jacobs's portfolio](assets/pinboard-preview.jpg)](https://nvmo0j.github.io)
 
+[See the whole site on an iPad in one picture](assets/ipad-tour.jpg)
+
 ## Things to try
 
 - **Pick a blossom.** The site opens on a small jasmine vine drawn with letters. Your cursor is a lens that turns the letters back into flowers, picked blossoms fly off and tell you something about me, and the sky matches your time of day: sunrise, drifting clouds, sunset with fireflies, or stars.
 - **Come on in.** The whole sky shrinks into the screen of the computer on my homepage and keeps working there. Its labeled buttons pick a blossom, change the sky (and the hills behind it), open a surprise project or replay the opening, and the keyboard jumps to each section.
-- **Scroll through the folders.** Each project slides over the last with something to play with, like the grid of 256 matrix pairs where 82 commute. The tabs jump between them.
+- **Open the folder.** Work, Experience, Skills, Community and Play swap in place, so there's hardly any scrolling. Pick a project to see something you can play with, like the grid of 256 matrix pairs where 82 commute.
 - **Put on some music.** The record player plays Afro Jazz (slowed) by фрози and 33nimb through Spotify, or come in "with music" from the opening.
 - **Try Daily Dive.** It's my first Mac app, still being built. Play the record and check off the games.
-- **Pull my badge**, and tap an outlined skill to see the projects that use it.
-- **Save projects to your bag**, name it, and send it to me.
-- **Open the Rider Report pin** and swipe the 3D iPhone through [Rider Report](https://apps.apple.com/us/app/rider-report-a-cta-train-app/id6738873627), the CTA safety app I helped launch on the App Store. The pitch deck pin has all 14 slides we presented.
+- **Pull my badge**, and tap a skill sticker to see where I've used it.
+- **See all 26 projects** in one grid you can search and filter.
+- **Tick my name** on the "People I want to hire" clipboard at the end, and send me a note.
+- **Open Rider Report** and swipe the 3D iPhone through [Rider Report](https://apps.apple.com/us/app/rider-report-a-cta-train-app/id6738873627), the CTA safety app I helped launch on the App Store. The pitch deck has all 14 slides we presented.
 - **Pick a question in the SQL console** to watch a real query from my [We Are Tours](https://github.com/nvmo0j/we_are_tours) database project type itself out.
-- **Play my hardware final.** The reaction game pin follows the same rules as the breadboard version I wired from logic chips. Open it to see a video of the real one.
+- **Play my hardware final.** The reaction game follows the same rules as the breadboard version I wired from logic chips. Open it to see a video of the real one.
 - **Break my parser.** Pick a small program and see the tokens and verdicts recorded from the lexer, parser and type checker I wrote in Python.
-- **Run my research.** The matrix pin multiplies all 256 pairs of 2×2 binary matrices in your browser and counts how many commute (82, or 32.03%).
-- **Press ⌘K** (Ctrl+K on Windows) to search pins and run commands, or hit **</>** for dark dev mode.
-- **Type `help` in the terminal pin**, or ask jasmine.ai about my projects and internships.
-- **Watch the GitHub pin.** It shows my latest pushes and an activity grid, live from GitHub's public API.
+- **Run my research.** The AB = BA page multiplies all 256 pairs of 2×2 binary matrices in your browser and counts how many commute (82, or 32.03%).
+- **Press ⌘K** (Ctrl+K on Windows) to search projects and run commands, or hit **</>** for dark dev mode.
+- **Type `help` in my terminal**, or ask jasmine.ai about my projects and internships.
+- **Watch my GitHub.** It shows my latest pushes and an activity grid, live from GitHub's public API.
 
 ## Built with
 
@@ -31,18 +34,18 @@ My portfolio runs around a little computer: my work opens up around it in big, o
 | Page | One HTML file with plain CSS and JavaScript, no framework and no build step |
 | Vine and sky | WebGL2 with my own shaders, no libraries. The same scene fills the opening, then runs inside the computer, and pauses off screen |
 | Hills | A few thousand blades of grass drawn once on a canvas, recolored to match the sky |
-| Folders and bag | Sticky positioning stacks the folders, with backdrop blur on the bag |
+| Folder | Tabs in plain JavaScript, with backdrop blur on the cards tucked behind it, and separate layouts for phones, tablets and desktops |
 | 3D iPhone | CSS 3D transforms |
 | Record player | Spotify's iFrame API, loaded only when you press play |
-| Live GitHub pin | GitHub's public REST API, cached for the visit |
+| Live GitHub | GitHub's public REST API, cached for the visit |
 | Chat | A small keyword-matching engine that picks the best reply in the browser |
 | Hosting | GitHub Pages |
 
 ## Design choices
 
-- **Everything works without a server.** Saved pins stay in your browser, and the chat replies are written by me, so it isn't an AI model yet. Setting `AGENT_ENDPOINT` in `index.html` connects it to a real one, and the built-in replies take over if that call fails.
+- **Everything works without a server.** The chat replies are written by me, so it isn't an AI model yet. Setting `AGENT_ENDPOINT` in `index.html` connects it to a real one, and the built-in replies take over if that call fails.
 - **Messages always go through.** The message button opens a small form that can use your email app or Gmail, or copy the message.
-- **Fails gracefully.** If GitHub's API is down, the GitHub pin says so instead of breaking.
+- **Fails gracefully.** If GitHub's API is down, that card says so instead of breaking.
 - **Motion is optional.** The site respects the reduced-motion setting on your device.
 
 ## Run it locally
@@ -70,7 +73,7 @@ assets/      photos, app screenshots, the pitch deck, and preview images
 ## What's next
 
 - [ ] Connect the chat to a real AI model
-- [ ] Add new data and AI projects as pins
+- [ ] Add new data and AI projects
 
 ## Say hi
 
