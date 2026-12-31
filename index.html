@@ -4,26 +4,26 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Jasmine Jacobs · CS Portfolio</title>
-<meta name="description" content="Jasmine Jacobs: CS @ Penn State ’27. iOS apps, data pipelines, AI and research, as a pinboard you can save from." />
-<meta property="og:title" content="Jasmine Jacobs · pins" />
-<meta property="og:description" content="save the pins you like, then send me your board 🌼" />
+<meta name="description" content="Jasmine Jacobs: CS at Penn State, class of 2027. Data pipelines, iOS apps, AI tools and research." />
+<meta property="og:title" content="Jasmine Jacobs · Portfolio" />
+<meta property="og:description" content="Data pipelines, iOS apps, AI tools and research. Computer science at Penn State, class of 2027." />
 <meta property="og:image" content="https://nvmo0j.github.io/assets/og-pinboard.jpg" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E✿%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Pinyon+Script&family=Pixelify+Sans:wght@400;500&display=swap" rel="stylesheet" />
 <style>
 :root{
-  --ink:#111; --muted:#767676; --soft:#efefef; --line:#e6e6e6;
+  --ink:#16213f; --muted:#696f82; --soft:#ebe8df; --line:#dfdbd0; --paper:#f7f5f0; --panel:#fffefb;
   --accent:#1f3a7a; --accent-soft:#e3e9f6; --navy-2:#3d5fae; --green:#2f9e44;
   --ui:-apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
   --display:"Space Grotesk", var(--ui); --serif:"Instrument Serif", Georgia, serif; --mono:"JetBrains Mono", ui-monospace, monospace;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:var(--ui);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+body{font-family:var(--ui);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
 body.locked{overflow:hidden}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -49,16 +49,6 @@ img{display:block;max-width:100%}
 @keyframes bump{50%{transform:scale(1.5)}}
 .me{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
 
-/* ───── profile ───── */
-.profile{text-align:center;padding:26px 20px 8px}
-.profile .av{width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--accent-soft)}
-.profile h1{font-family:var(--display);font-size:clamp(34px,5vw,46px);letter-spacing:-.04em;margin:14px 0 2px}
-.profile .handle{color:var(--muted);font-size:14px}
-.profile .bio{max-width:520px;margin:12px auto 0;line-height:1.5;font-size:16px}
-.profile .bio em{font-family:var(--serif);font-size:1.15em}
-.profile .nums{display:flex;justify-content:center;gap:22px;margin:14px 0 0;font-size:14px;flex-wrap:wrap}
-.profile .nums b{font-family:var(--display)}
-.profile .acts{display:flex;justify-content:center;gap:10px;margin:18px 0 0;flex-wrap:wrap}
 .btn{border:0;border-radius:999px;padding:12px 18px;font-weight:600;background:var(--soft);text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .btn:hover{background:#e2e2e2}
 .btn.red{background:var(--accent);color:#fff}
@@ -87,7 +77,7 @@ img{display:block;max-width:100%}
 .board-tag{position:absolute;top:16px;left:14px;color:#fff;font-weight:600;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 .mini{position:absolute;bottom:12px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.9);display:grid;place-items:center;font-size:15px}
 .mini.share{right:12px}.mini.heart{right:52px}
-.pin.saved .card:after{content:"✓ saved";position:absolute;top:12px;right:12px;z-index:2;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.pin.saved .card:after{content:"✓ Saved";position:absolute;top:12px;right:12px;z-index:2;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
 .pin:hover.saved .card:after{display:none}
 .meta{padding:8px 6px 0}
 .meta h3{font-size:14px;font-weight:600;margin:0;line-height:1.3}
@@ -100,8 +90,6 @@ img{display:block;max-width:100%}
 /* special pin faces */
 .face{padding:20px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
 .face small{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
-.quote{background:#fff3b0;color:#111}
-.quote p{font-family:var(--serif);font-size:38px;line-height:.98;margin:0;letter-spacing:-.01em}
 .term{background:#111;color:#c6ff9a;font-family:var(--mono);font-size:12.5px;line-height:1.65;padding:16px;min-height:250px;cursor:text}
 .term .out{white-space:pre-wrap;word-break:break-word}
 .term .out .dim{color:#7a8a70}
@@ -119,25 +107,14 @@ img{display:block;max-width:100%}
 .verdict{font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px;display:inline-block}
 .verdict.yes{background:#dcf7cf;color:#2a7d1c}.verdict.no{background:#e3e9f6;color:#c21d55}
 .pinbtn{border:0;border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px;background:#fff;align-self:flex-start}
-.palette{background:#fff;border:1px solid var(--line)}
-.palette .sw{display:grid;grid-template-columns:repeat(5,1fr);height:120px;border-radius:12px;overflow:hidden}
-.palette .sw button{border:0;padding:0;transition:flex .3s,transform .2s;position:relative}
-.palette .sw button:hover{transform:scaleY(1.06)}
-.palette .sw button span{position:absolute;bottom:6px;left:0;right:0;font-family:var(--mono);font-size:9px;color:rgba(0,0,0,.55)}
 .code{background:#1d1f27;color:#e6e6e6;font-family:var(--mono);font-size:12px;line-height:1.6;padding:16px}
 .code pre{margin:0;white-space:pre-wrap}
 .code .k{color:#ff8fb8}.code .s{color:#c6ff9a}.code .c{color:#7d8599}.code .f{color:#8fd3ff}.code .n{color:#ffd36e}
-.check{background:#fff;border:1px solid var(--line)}
-.check label{display:flex;align-items:center;gap:10px;font-size:14px;padding:6px 0;cursor:pointer}
-.check input{accent-color:var(--accent);width:18px;height:18px}
 .pi{background:linear-gradient(160deg,#e3ffe0,#b9f0b0);color:#14421a}
 .pi .board{height:86px;border-radius:10px;background:#2f8f3a;position:relative;box-shadow:inset 0 0 0 3px #1f6a29}
 .pi .board i{position:absolute;background:#c9c9c9;border-radius:2px}
 .pi .led{position:absolute;right:12px;top:12px;width:9px;height:9px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 8px #ff4d4d;animation:blinkled 1.2s steps(1) infinite}
 @keyframes blinkled{50%{opacity:.2}}
-.hire{background:var(--accent);color:#fff}
-.hire p{font-family:var(--display);font-weight:700;font-size:34px;letter-spacing:-.04em;line-height:.95;margin:0}
-.hire p em{font-family:var(--serif);font-weight:400}
 .gen{background:linear-gradient(135deg,#cfe8ff,#ffd3e4);color:#1d3c8a}
 .gen p{font-family:var(--serif);font-style:italic;font-size:44px;line-height:.92;margin:0}
 .job{background:#fff;border:1px solid var(--line)}
@@ -146,7 +123,6 @@ img{display:block;max-width:100%}
 .classes{background:#fff6ec}
 .classes .tags{display:flex;flex-wrap:wrap;gap:6px}
 .classes .tags span{background:#fff;border-radius:999px;padding:5px 10px;font-size:12.5px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
-.spot{border:0;border-radius:14px;width:100%;display:block}
 .empty{text-align:center;color:var(--muted);padding:40px 20px 120px;display:none}
 .empty b{display:block;font-family:var(--display);font-size:26px;color:var(--ink);margin-bottom:6px}
 
@@ -249,23 +225,6 @@ img{display:block;max-width:100%}
 /* interactive pins keep their colors on hover */
 .overlay.lite{background:none}
 .overlay.lite .mini,.overlay.lite .board-tag{display:none}
-
-/* profile tabs + boards */
-.ptabs{display:flex;justify-content:center;gap:6px;margin:22px 0 0}
-.ptabs button{border:0;background:none;font-weight:600;padding:10px 12px;position:relative}
-.ptabs button.on:after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:2px;background:var(--ink)}
-.boards{display:none;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:24px 16px;padding:26px 18px 80px;max-width:1400px;margin:0 auto}
-body.view-boards .boards{display:grid}
-body.view-boards .grid,body.view-boards .chips,body.view-boards .empty,body.view-boards .bfilter{display:none!important}
-.bcard{border:0;background:none;padding:0;text-align:left}
-.cover{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:2px;height:160px;border-radius:18px;overflow:hidden;transition:transform .25s}
-.bcard:hover .cover{transform:translateY(-4px)}
-.cover>*{background:var(--soft) center/cover;display:grid;place-items:center;font-size:30px}
-.cover>*:first-child{grid-row:span 2}
-.bcard h3{margin:8px 4px 0;font-size:17px;letter-spacing:-.01em}
-.bcard small{margin:0 4px;color:var(--muted)}
-.bfilter{display:none;justify-content:center;margin:-4px 0 18px}
-.bfilter.on{display:flex}
 
 /* idea pins (stories) */
 .story-face{position:relative;aspect-ratio:9/14;background:#222 center/cover;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
@@ -442,16 +401,200 @@ body.view-boards .grid,body.view-boards .chips,body.view-boards .empty,body.view
 .msg .acts .btn{flex:1;justify-content:center;text-align:center}
 .msg .addr{font-family:var(--mono);font-size:12px;color:#767676;text-align:center}
 
+/* ───── calm layout ───── */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html{scroll-padding-top:84px;background:var(--paper)}
+h2 em,.lead em{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;font-size:1.08em}
+.top{padding:14px 28px;background:color-mix(in srgb,var(--paper) 86%,transparent)}
+.top .sp{flex:1}
+.logo{width:auto;border-radius:999px;display:flex;align-items:center;gap:8px;padding:0 14px 0 8px;font-family:var(--display);letter-spacing:-.02em}
+.logo b{font-weight:500}.lnk{text-decoration:none;font-size:15px;padding:8px 12px;border-radius:999px}.lnk:hover{background:var(--soft)}
+.kbtn,.devbtn,.boardbtn{background:none;border:1px solid var(--line);height:38px;padding:0 13px}.boardbtn{padding:0 8px 0 15px}
+.btn{background:var(--soft)}.btn:hover{background:var(--line)}.btn.red:hover{background:#142a5c}.btn.dark{background:var(--ink);color:var(--paper)}
+.hero{position:relative;display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"w1 mac w2" "s1 mac s2";column-gap:clamp(18px,3vw,52px);max-width:1320px;margin:0 auto;padding:clamp(14px,3.4vh,40px) 32px 0;align-items:end}
+.w1{grid-area:w1}.w2{grid-area:w2}.s1{grid-area:s1;text-align:right}.s2{grid-area:s2}.mac{grid-area:mac}
+.word svg{display:block;width:100%;overflow:visible;fill:var(--accent);touch-action:pan-y}.w2 svg{width:86%}
+.word text{font-family:"Pinyon Script",cursive;stroke:var(--accent);stroke-width:3.5}
+.word rect{transform-box:fill-box;transform-origin:center}
+.dot{fill:#fff;stroke:#b7a6da;stroke-width:.16;animation:spin 16s linear infinite}.dot circle{fill:#f0bf45;stroke:none}
+@keyframes spin{to{transform:rotate(1turn)}}
+.side{margin:16px 0 0;align-self:start;color:var(--muted);font-size:14.5px;line-height:1.55;min-height:150px}
+/* the computer */
+.mac{width:clamp(300px,min(33vw,50vh),450px);position:relative;filter:drop-shadow(0 26px 30px rgba(50,46,70,.16))}
+.case{position:relative;border-radius:34px 34px 22px 22px;padding:22px 22px 16px;background:linear-gradient(165deg,#fffefa,#f1eee5 55%,#dfdacd);box-shadow:inset 0 2px 1px #fff,inset 0 -7px 12px rgba(120,110,90,.16),inset -7px 0 12px rgba(120,110,90,.09)}
+.bezel{border-radius:24px;padding:14px;background:linear-gradient(#cfc9bb,#e9e5da);box-shadow:inset 0 4px 9px rgba(70,60,45,.3),0 1px 0 #fff}
+.screen-in{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:linear-gradient(#0e1840,#5b6fbe);isolation:isolate;box-shadow:0 0 0 2px #2a2f45}
+.glass{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,.2),rgba(255,255,255,0) 32%);box-shadow:inset 0 0 26px rgba(10,16,50,.35)}
+.os{position:absolute;inset:0;z-index:2;pointer-events:none;font:400 13px/1.3 "Pixelify Sans",var(--mono);color:#1b2f6b}
+.os .bar{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.82);padding:2px 9px;height:25px}.os .bar b{font-weight:500}
+.os button{pointer-events:auto;border:0;background:none;display:flex;align-items:center;gap:5px;padding:4px 0;font:inherit;color:inherit}.os svg{width:16px;height:16px;display:block}
+.win{position:absolute;left:12px;bottom:13px;width:46%;background:rgba(255,254,250,.94);border:1.5px solid #1b2f6b;box-shadow:3px 3px 0 rgba(27,47,107,.35)}
+.wt{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #1b2f6b;padding:2px 7px;font-size:12px}.wt i{width:8px;height:8px;border:1.5px solid #1b2f6b}
+.wb{padding:8px;display:flex;gap:7px;min-height:58px}.wb p{margin:0;font:500 12.5px/1.35 var(--display)}.wb .art svg{width:22px;height:22px}
+.chin{display:flex;align-items:center;gap:16px;padding:17px 8px 6px}
+.plate{width:30px;height:7px;border-radius:2px;background:linear-gradient(90deg,#8fa9de 33%,#f2b8cb 33% 66%,#f3cf8e 66%)}
+.knobs{display:flex;gap:9px;margin-left:auto}.knobs button{width:24px;height:24px;border-radius:50%;border:0;padding:0;box-shadow:inset 0 2px 2px rgba(255,255,255,.65),0 2px 3px rgba(60,50,40,.32);transition:transform .1s}
+.knobs button:active{transform:translateY(2px) scale(.94)}#k1{background:#f2a5bf}#k2{background:#8fa9de}#k3{background:#1f3a7a}
+.slot{width:112px;height:22px;border:0;background:linear-gradient(#262a38,#262a38) center/100% 7px no-repeat;border-radius:4px;position:relative;padding:0}
+.slot:after{content:"";position:absolute;left:14px;right:14px;top:4px;height:8px;border-radius:2px 2px 0 0;background:#1f3a7a;transition:top .25s}.slot:hover:after{top:-3px}
+.stk{position:absolute;font-weight:700;font-size:11.5px;padding:5px 9px;border-radius:7px;box-shadow:0 2px 5px rgba(50,40,30,.2)}
+.s-a{left:-17px;top:58%;rotate:-11deg;background:#f3cf8e;color:#4b3510;font-family:var(--mono)}.s-b{right:-14px;top:9%;rotate:9deg;background:#1f3a7a;color:#fff;font-family:var(--display)}
+.kb{width:94%;margin:9px auto 0;padding:9px 11px 13px;border-radius:9px 9px 15px 15px;background:linear-gradient(#f6f3ea,#dcd7c9);box-shadow:inset 0 2px 1px #fff,0 5px 0 #c9c3b4;display:grid;grid-template-columns:repeat(11,1fr);gap:4px;transform:perspective(600px) rotateX(24deg);transform-origin:top}
+.kb i{height:12px;border-radius:3px;background:#fffefa;box-shadow:0 2px 0 #cbc5b6}.kb i:nth-child(33){background:#f2a5bf;box-shadow:0 2px 0 #cf829d}.kb i:first-child{background:#1f3a7a;box-shadow:0 2px 0 #12244f}
+/* bio */
+.lead{max-width:860px;margin:0 auto;padding:clamp(30px,5vh,56px) 28px 0;text-align:center}
+.lead p{font:400 clamp(20px,1.85vw,25px)/1.5 var(--display);letter-spacing:-.015em;margin:0;text-wrap:balance}
+.lead .acts{display:flex;justify-content:center;gap:10px;margin-top:24px;flex-wrap:wrap}
+/* ───── the sky and hills behind the computer ───── */
+.top{position:fixed;left:0;right:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;gap:8px}.top>*{pointer-events:auto}.top .sp{pointer-events:none}
+.logo,.navs,.kbtn,.devbtn,.boardbtn{background:color-mix(in srgb,var(--panel) 93%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:0;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 4px 16px rgba(30,45,90,.08)}
+.navs{display:flex;border-radius:999px;padding:4px}.navs .lnk{padding:8px 14px;font-weight:500}
+.kbtn,.devbtn,.boardbtn{height:44px}.logo{height:44px}
+:root{--s1:#bcd6fb;--s2:#f1f6ff}
+html[data-sky=morning]{--s1:#c3d6fb;--s2:#fdebe3}html[data-sky=evening]{--s1:#cdc2f3;--s2:#ffdccb}html[data-sky=night]{--s1:#aebdf0;--s2:#e9e6fb}
+.stagehand{position:relative;background:linear-gradient(var(--s1),var(--s2) 78%)}
+body.dev .stagehand{background:linear-gradient(#0a0f22,#24336f)}
+.hero{position:relative;z-index:2;max-width:1400px;min-height:min(calc(100svh - 96px),860px);padding:96px 34px 74px;grid-template-areas:"l mac r";grid-template-columns:1fr auto 1fr;column-gap:clamp(16px,2.6vw,44px);align-items:start}
+.hills{position:absolute;left:0;bottom:0;width:100%;height:min(42%,370px);z-index:0;display:block}
+.wires{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.wires path{fill:none;stroke:#1f3a7a;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:.1 8;opacity:.55}body.dev .wires path{stroke:#9db6ff}
+.col:nth-of-type(1){grid-area:l}.col:nth-of-type(3){grid-area:r}.col{min-width:0;display:flex;flex-direction:column;position:relative;z-index:1}.mac{z-index:2;margin-top:4px;align-self:end}
+.w2 svg{width:86%}.side{min-height:0;color:var(--ink);font-size:15px;margin:12px 0 0;opacity:.8}.s1{text-align:left;padding-left:16%}.s2{padding-left:15%}
+.gads{display:flex;justify-content:space-around;align-items:flex-start;gap:10px;margin-top:clamp(20px,4.5vh,46px)}
+.gad{border:0;background:none;padding:0;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:11px;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.gad:hover{transform:translateY(-8px) rotate(-1.5deg)}.gad:nth-child(2){margin-top:46px}
+.gad>span{display:block;filter:drop-shadow(0 14px 18px rgba(30,40,90,.22))}
+.gad>b{font:600 14.5px/1.2 var(--display);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;box-shadow:0 4px 14px rgba(30,45,90,.14);white-space:nowrap}
+.g-phone{width:92px;aspect-ratio:9/19;border-radius:19px;padding:4px;background:#161a28;rotate:-6deg}.g-phone img{width:100%;height:100%;object-fit:cover;border-radius:15px;display:block}
+.g-bny{width:158px;background:#fffefb;border-radius:18px;padding:14px;rotate:4deg;color:#1f3a7a;text-align:left}.g-bny strong{display:block;font:600 34px/1 var(--display);letter-spacing:-.05em}.g-bny small{font-size:11.5px;color:#5b647c;display:block;margin:4px 0 10px}
+.minid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.minid i{aspect-ratio:1;border-radius:50%;background:#d5dcf0}.minid .on{background:#1f3a7a}
+.g-dive{width:214px;rotate:-3deg}.g-mx{width:122px;background:#d9ccfb;border-radius:18px;padding:11px;rotate:6deg}.g-mx .mxs{gap:1.5px}.g-mx .mxs i{border-radius:1.5px}
+/* labelled controls */
+.chin{padding:14px 4px 2px;gap:0;justify-content:space-between;align-items:flex-start}.plate{display:none}
+.ctl{border:0;background:none;padding:2px 0;display:flex;flex-direction:column;align-items:center;gap:7px;font:600 12.5px/1 var(--ui);color:#3b4258;width:25%;border-radius:10px}
+.ctl i{width:46px;height:27px;border-radius:9px;display:grid;place-items:center;box-shadow:inset 0 2px 2px rgba(255,255,255,.6),0 3px 0 rgba(70,60,50,.3);transition:transform .1s,box-shadow .1s}#k1.ctl,#k2.ctl,#k3.ctl,#slot.ctl{background:none;box-shadow:none;height:auto}#slot:after{display:none}.ctl:hover i{filter:brightness(1.06)}.ctl:active i{transform:translateY(3px);box-shadow:inset 0 2px 2px rgba(255,255,255,.4)}
+.ctl svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ctl:nth-child(1) i{background:#e98bab}.ctl:nth-child(2) i{background:#7393d8}.ctl:nth-child(3) i{background:#1f3a7a}.ctl:nth-child(4) i{background:#b7ae9b}
+.kb{grid-template-columns:repeat(12,1fr);transform:perspective(700px) rotateX(16deg);padding:9px 11px 12px}.kb i:nth-child(n){background:#fffefa;box-shadow:0 2px 0 #cbc5b6}
+.kb button{grid-column:span 3;border:0;border-radius:6px;padding:9px 0;background:#1f3a7a;color:#fff;font:600 12.5px/1 var(--ui);box-shadow:0 3px 0 #12244f}.kb button:nth-of-type(2){background:#e98bab;box-shadow:0 3px 0 #c06a89;color:#3a1020}.kb button:nth-of-type(3){background:#f3cf8e;box-shadow:0 3px 0 #cfa962;color:#3d2b08}.kb button:nth-of-type(4){background:#8fc79a;box-shadow:0 3px 0 #67a073;color:#0f3218}
+.kb button:active{transform:translateY(2px);box-shadow:none}
+/* everything after the hero is paper laid over the hills */
+.after{position:relative;z-index:3;margin-top:-44px;background:var(--paper);border-radius:44px 44px 0 0}
+.lead{max-width:1060px;padding:64px 28px 0}.lead p{font-size:clamp(23px,2.7vw,38px);line-height:1.32;letter-spacing:-.028em}
+.seam{position:absolute;pointer-events:none;z-index:6;width:min(560px,62vw);overflow:visible}.seam .st{fill:none;stroke:#4e9a57;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease-out}
+.seam .lf,.seam .bl{transform-box:fill-box;transform-origin:var(--o,center);scale:0;transition:scale .6s cubic-bezier(.2,1.7,.4,1);transition-delay:calc(var(--d)*1.5s)}.seam .lf{fill:#5fae66}.seam .bl{transform-origin:center}
+.seam.in .st{stroke-dashoffset:0}.seam.in .lf,.seam.in .bl{scale:1}
+/* ───── the work: open folders that slide over each other ───── */
+.sec{font:500 clamp(40px,6vw,84px)/1 var(--display);letter-spacing:-.05em;margin:0}.sec em{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;font-size:1.06em}
+.stackw{max-width:1400px;margin:clamp(110px,16vh,170px) auto 0;padding:0 28px}.stackw>.sec{margin:0 0 44px}
+.sheet{position:sticky;top:62px;height:min(calc(100svh - 80px),780px);padding-top:46px;color:var(--t)}
+.tab{position:absolute;top:0;left:calc(var(--i)*(100% - 14px)/6);width:calc((100% - 14px)/6 + 14px);height:76px;border:0;border-radius:20px 20px 0 0;background:var(--c);color:inherit;font:600 15px/1 var(--display);padding:0 10px 30px;white-space:nowrap}
+.tab:hover{translate:0 -4px}
+.sbody{position:relative;height:100%;border-radius:30px;background:var(--c);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;padding:clamp(24px,3.4vw,52px);box-shadow:0 -10px 30px rgba(25,35,70,.12)}
+.txt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0}
+.txt .role{font-size:15px;font-weight:600;opacity:.85}.txt h3{font:600 clamp(38px,5vw,74px)/.96 var(--display);letter-spacing:-.055em;margin:12px 0 18px;text-wrap:balance}.txt p{font-size:clamp(16px,1.35vw,19px);line-height:1.5;margin:0;max-width:30em}
+.nums{display:flex;gap:clamp(16px,2.4vw,36px);margin:28px 0 30px}.nums b{display:block;font:600 clamp(24px,2.7vw,40px)/1 var(--display);letter-spacing:-.05em}.nums small{font-size:13.5px;line-height:1.3;display:block;margin-top:7px;opacity:.88}
+.txt .go2{display:flex;gap:9px;flex-wrap:wrap}.txt .btn{background:var(--t);color:var(--c)}.txt .btn+.btn{background:none;color:var(--t);box-shadow:inset 0 0 0 1.5px var(--t)}
+.artb{position:relative;container-type:size;min-width:0;min-height:0}.artb>*{position:absolute}
+.artb .ph{height:min(92cqh,96cqw);aspect-ratio:9/19;border-radius:7cqh;padding:1.2cqh;background:#121623;box-shadow:0 26px 50px rgba(10,20,60,.35);top:4cqh;left:50%;transition:transform .5s cubic-bezier(.2,1.2,.3,1)}.ph img{width:100%;height:100%;object-fit:cover;border-radius:5.9cqh;display:block}
+.ph:nth-child(1){transform:translateX(-112%) translateY(5%) rotate(-9deg)}.ph:nth-child(2){transform:translateX(12%) translateY(5%) rotate(9deg)}.ph:nth-child(3){transform:translateX(-50%)}
+.artb:hover .ph:nth-child(1){transform:translateX(-124%) translateY(3%) rotate(-12deg)}.artb:hover .ph:nth-child(2){transform:translateX(24%) translateY(3%) rotate(12deg)}
+.artb .bigd{width:78cqmin;top:5cqh;left:7cqw;display:grid;grid-template-columns:repeat(10,1fr);gap:1.8cqmin}.bigd i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.17)}.bigd .on{background:#a9c2ff}.bigd i:nth-child(n+81).on{background:#f2a5bf}
+.artb .conn{right:0;bottom:2cqh;width:min(300px,56cqw);border:0;text-align:left;background:#fdeaf0;color:#16213f;border-radius:22px;padding:16px;rotate:4deg;box-shadow:0 22px 44px rgba(4,10,40,.4);transition:rotate .3s,translate .3s}.conn:hover{rotate:0deg;translate:0 -6px}
+.conn svg{width:100%;height:auto;max-height:22cqh;display:block}.conn b{display:block;font:600 19px/1.1 var(--display);margin:8px 0 4px}.conn small{font-size:13px;line-height:1.35;color:#4e5670}
+.net path{stroke:#1f3a7a;stroke-width:2.5}.net circle{fill:#1f3a7a}.net circle:nth-of-type(3n+1){fill:#e58fae}.net circle:nth-of-type(3n+2){fill:#8fa9de}
+.artb .dwrap{width:min(100cqw,118cqh);left:50%;top:50%;translate:-50% -50%}
+.mxs{display:grid;grid-template-columns:repeat(16,1fr)}.mxs i{aspect-ratio:1;background:#fff}.mxs .on{background:#1f3a7a}
+.artb .mxs{width:80cqmin;left:2cqw;top:3cqh;gap:.8cqmin}.artb .mxs i{border-radius:.9cqmin;transition:scale .15s}.artb .mxs i:hover{scale:1.7;box-shadow:0 0 0 3px #f2a5bf;z-index:2}
+.rd{left:2cqw;top:calc(3cqh + 82cqmin);font:600 clamp(12px,3cqmin,16px)/1.5 var(--mono);white-space:pre}
+.artb .pol{background:#fffefb;padding:9px 9px 30px;border:0;border-radius:6px;box-shadow:0 20px 40px rgba(30,20,80,.28);right:0;bottom:4cqh;width:min(34cqw,215px);rotate:6deg}.pol img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:3px}
+.artb .scm{width:88cqw;left:0;top:6cqh;background:#fff;border-radius:16px;padding:16px;rotate:-3deg;box-shadow:0 20px 40px rgba(90,60,10,.22)}.scm img{width:100%;display:block}
+.artb .live{right:0;bottom:2cqh;width:min(330px,62cqw);rotate:3deg;box-shadow:0 24px 50px rgba(20,25,50,.35);border-radius:18px}.artb .live:hover,.artb .live:focus-within{rotate:0deg}.live{transition:rotate .3s}.live .sql pre{min-height:120px}
+.artb .brd{width:min(70cqw,92cqh);left:0;top:4cqh;background:#fffefb;padding:12px 12px 40px;border-radius:8px;rotate:-4deg;box-shadow:0 20px 40px rgba(20,60,30,.22)}.brd img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:4px}
+/* Daily Dive, drawn from my design. 1em = 10pt */
+.divebox{container-type:inline-size;width:100%}.dive{font-size:calc(100cqw/43.6);width:43.6em;height:34.4em;border-radius:2.4em;background:linear-gradient(160deg,#2c4a58,#1b2730);color:#fff;position:relative;font-family:ui-rounded,"SF Pro Rounded",var(--ui);text-align:left;box-shadow:inset 0 0 0 .1em rgba(255,255,255,.16)}
+.dive .dh{position:absolute;left:1.6em;top:1.5em;font-weight:800;font-size:1em}.dive .dh span{font-size:1.75em}
+.dive .plr{position:absolute;left:1.6em;top:5.2em;width:20em;height:18.8em;border-radius:1.4em;background:linear-gradient(135deg,#f7f9fa,#bcc6cc);border:0;padding:0}
+.dive .rec{position:absolute;left:1em;top:1.4em;width:16em;height:16em;border-radius:50%;background:radial-gradient(circle,#fff 0 3%,#ffb52e 3.5% 33%,transparent 33.5%),repeating-radial-gradient(circle,#17191c 0 .28em,#24272b .3em .34em);animation:spin 3.2s linear infinite}.dive .rec:after{content:"✿";position:absolute;left:0;right:0;top:3.9em;text-align:center;font-size:1.5em;color:#10202b;line-height:1}
+.dive .rec:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 20%,rgba(255,255,255,.2) 25%,transparent 30%,transparent 70%,rgba(255,255,255,.2) 75%,transparent 80%)}
+.dive .arm{position:absolute;right:2em;top:1.6em;width:.6em;height:11em;border-radius:1em;background:linear-gradient(90deg,#dfe5e8,#8d989e);transform-origin:50% .6em;rotate:26deg;transition:rotate .6s}.dive.off .rec{animation-play-state:paused}.dive.off .arm{rotate:0deg}
+.dive .sng{position:absolute;left:1.6em;width:20em;top:24.6em;text-align:center}.dive .sng b{font-size:1.4em;line-height:1.2;display:block}.dive .sng small{font-size:1.2em;opacity:.7;display:block}
+.dive .pp{position:absolute;left:9.6em;top:29.2em;width:4em;height:3em;border:0;border-radius:1em;background:rgba(255,255,255,.2);color:#fff;padding:0;display:grid;place-items:center}.dive .pp svg{width:1.3em;height:1.3em;fill:#fff}
+.dive .gm{position:absolute;right:1.6em;width:18.8em;height:6.3em;border-radius:1.4em;border:0;padding:0;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;transition:background .2s}.dive .gm:hover{background:rgba(255,255,255,.24)}
+.dive .gm>i{width:3.2em;height:3.2em;margin:0 1em 0 1.2em;border-radius:.8em;display:grid;place-items:center;flex:none}.dive .gm svg{width:2.1em;height:2.1em;fill:none;stroke:#10202b;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dive .gm span{flex:1;text-align:left}.dive .gm b{font-size:1.4em;display:block;line-height:1.2}.dive .gm small{font-size:1.1em;opacity:.7}.dive .gm em{width:2.1em;height:2.1em;margin-right:1.3em;border-radius:50%;border:.17em solid rgba(255,255,255,.35);display:grid;place-items:center}.dive .gm em svg{width:1.3em;height:1.3em;stroke-width:4;opacity:0}
+.dive .gm.done em{background:#ffb52e;border-color:#ffb52e}.dive .gm.done em svg{opacity:1}.dive .gm.done b{opacity:.65}
+/* ───── experience ───── */
+.exp{position:relative;max-width:1400px;margin:0 auto;padding:150px 28px 0;display:grid;grid-template-columns:minmax(300px,4fr) 8fr;gap:30px}
+.lany{position:relative;height:640px;margin-top:-240px;z-index:5;transform-origin:50% 0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.lany:active{cursor:grabbing}
+.strap{position:absolute;left:calc(50% - 17px);top:0;width:34px;height:262px;background:linear-gradient(90deg,#14285a,#2b4d9c 50%,#14285a);display:flex;justify-content:center;overflow:hidden}.strap span{writing-mode:vertical-rl;color:#fff;font:600 13px/34px var(--display);letter-spacing:.04em;white-space:nowrap}
+.clip{position:absolute;left:calc(50% - 13px);top:254px;width:26px;height:38px;border:5px solid #aab1bf;border-radius:8px 8px 14px 14px;background:linear-gradient(#e8ebf0,#9ba3b2)}
+.idb{position:absolute;left:50%;top:284px;width:272px;margin-left:-136px;background:#1f3a7a;color:#fff;border-radius:24px;padding:36px 18px 20px;box-shadow:0 26px 50px rgba(20,35,80,.32)}.idb:before{content:"";position:absolute;left:50%;top:11px;width:56px;height:12px;margin-left:-28px;border-radius:9px;background:var(--paper)}
+.idb img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block;pointer-events:none}.idb b{display:block;font:600 25px/1.1 var(--display);letter-spacing:-.04em;margin:16px 0 6px}.idb small{font-size:14px;line-height:1.45;display:block;opacity:.9}
+.jobs{padding-top:26px}.job{position:relative;border-radius:22px;padding:clamp(22px,2.4vw,34px);color:#16213f;box-shadow:0 14px 34px rgba(30,35,70,.12);transition:transform .35s cubic-bezier(.2,1.2,.3,1)}
+.job:hover{transform:rotate(0) translateY(-6px)!important;z-index:4}.job:nth-child(1){background:#ffdf8a;width:80%;transform:rotate(-1.2deg);z-index:1}.job:nth-child(2){background:#fbc9d8;width:76%;margin:-22px 0 0 auto;transform:rotate(1.4deg);z-index:2}.job:nth-child(3){background:#bcd4fb;width:70%;margin:-22px 0 0 7%;transform:rotate(-1deg);z-index:3}
+.job h3{font:600 clamp(23px,2.2vw,31px)/1.08 var(--display);letter-spacing:-.04em;margin:0}.job .at{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;font-size:15px;font-weight:600;margin:0 0 9px}.job p{margin:0}.jb{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:26px;align-items:center;font-size:16px;line-height:1.5}.jb .rl{font-weight:600;font-size:15px;margin:8px 0 10px}.jl{border:0;background:rgba(22,33,63,.1);color:inherit;font:600 14.5px/1 var(--ui);border-radius:999px;padding:12px 16px;margin:16px 8px 0 0;transition:background .2s}.jl:hover{background:rgba(22,33,63,.2)}
+/* ───── skills on tape ───── */
+.tapes{position:relative;z-index:4;margin:clamp(100px,14vh,150px) 0 0;padding:46px 0;overflow:hidden}
+.tape:nth-child(1){z-index:4}.tape:nth-child(2){z-index:3}.tape:nth-child(3){z-index:2}.tape{display:flex;align-items:center;justify-content:center;gap:6px 8px;width:110%;margin-left:-5%;padding:17px 6%;background:var(--c);color:var(--t);rotate:var(--r);transition:rotate .4s,scale .3s;box-shadow:0 6px 18px rgba(30,35,70,.12);position:relative}.tape+.tape{margin-top:9px}.tape:hover{rotate:0deg;z-index:5}
+.tape b{font:400 clamp(25px,2.5vw,36px)/1 var(--serif);font-style:italic;margin-right:12px;white-space:nowrap}.tape span,.tape button{border:0;background:none;color:inherit;font:600 clamp(15px,1.45vw,20px)/1 var(--display);padding:10px 9px;border-radius:999px;white-space:nowrap;letter-spacing:-.02em}
+.tape button{box-shadow:inset 0 0 0 1.5px currentColor;padding:10px 14px}.tape button:hover{background:var(--t);color:var(--c)}
+.tnote{text-align:center;color:var(--muted);font-size:15px;margin:34px 20px 0}
+/* ───── beyond the work ───── */
+.beyond{position:relative;height:900px;max-width:1400px;margin:clamp(70px,10vh,110px) auto 0}.beyond .mid{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(640px,60%);text-align:center;z-index:2}.beyond .mid .sec{font-size:clamp(38px,5vw,70px);white-space:nowrap}.beyond .mid p{font-size:18px;line-height:1.5;color:var(--muted);margin:20px auto 0;max-width:34em}
+.shot{position:absolute;left:var(--x);top:var(--y);width:var(--w);border:0;padding:0;background:none;rotate:var(--r);transition:rotate .35s,scale .35s cubic-bezier(.2,1.4,.4,1);transform:translate(calc(var(--mx,0)*var(--k)*1px),calc(var(--my,0)*var(--k)*1px))}.shot:hover,.shot:focus-visible{rotate:0deg;scale:1.07;z-index:5}
+.shot img{width:100%;aspect-ratio:var(--a);object-fit:cover;border-radius:20px;display:block;box-shadow:0 16px 34px rgba(30,35,70,.2)}.shot span{position:absolute;left:10px;bottom:10px;background:#fffefb;color:#16213f;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+/* ───── things to try ───── */
+.play{position:relative;max-width:1240px;margin:clamp(100px,14vh,160px) auto 0;padding:0 28px;text-align:center}.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start;text-align:left;margin:52px 0 46px}.pgrid .pin{margin:0;opacity:1;animation:none}.pgrid .pin:nth-child(1){transform:rotate(-1.6deg)}.pgrid .pin:nth-child(2){transform:translateY(34px) rotate(1deg)}.pgrid .pin:nth-child(3){transform:rotate(1.8deg)}
+#seeall{margin-top:34px;padding:16px 26px;font-size:17px;background:var(--accent);color:#fff}
+/* contact: back on the hill */
+footer.bye{position:relative;overflow:hidden;background:linear-gradient(var(--paper),var(--s1) 70%);padding:200px 28px 400px;margin-top:0}.bye .hills{height:290px}.bye h2{font:500 clamp(56px,10vw,150px)/1 var(--display);letter-spacing:-.055em;margin:0}.bye p{color:var(--ink);font-size:19px;margin:22px 0 24px}.bye .acts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:30px}.bye>*:not(.hills){position:relative;z-index:1}
+body.dev .bye{background:linear-gradient(var(--paper),#24336f 70%)}
+/* everything view */
+.wall{display:none;max-width:1360px;margin:0 auto;padding:110px 28px 0;min-height:70vh}
+body.walled .wall{display:block}body.walled :is(.stagehand,.lead,.stackw,.exp,.tapes,.tnote,.beyond,.play){display:none}body.walled .after{margin-top:0;border-radius:0}
+.vm{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:26px 20px;background:#dff0e1;border-radius:18px}.vm i{height:52px;border-radius:9px;background:linear-gradient(#2f6b45 15px,#fff 15px);box-shadow:0 3px 8px rgba(20,60,30,.14)}
+html{overflow-x:clip}.after{overflow-x:clip}
+.mail{font:500 clamp(19px,2.6vw,32px)/1.2 var(--display);letter-spacing:-.03em;color:var(--accent);text-decoration-thickness:1px;text-underline-offset:7px}
+.sheet{pointer-events:none}.sheet>*{pointer-events:auto}.kb button{letter-spacing:-.02em}
+@media(min-width:761px) and (max-width:1180px){.gads{zoom:.74}.hero{padding-left:20px;padding-right:20px;column-gap:12px}.g1 .gad:nth-child(1),.g2 .gad:nth-child(2){margin-right:-6px}.kb button{font-size:11px}.ctl{font-size:11px}.navs .lnk{padding:8px 10px;font-size:14px}}
+@media(min-width:761px) and (max-width:900px){.logo b{display:none}}
+body{background:var(--s1)}body.dev{background:#0a0f22}body.walled{background:var(--paper)}.ctl{white-space:nowrap;letter-spacing:-.02em}
+.viz{font:600 13px/1.2 var(--ui)}.v-bar{display:flex;gap:8px;align-items:flex-end;height:150px}.v-bar i{flex:1;height:var(--h);background:#14285a;color:#fff;border-radius:12px;font-style:normal;padding:11px 9px;display:flex;flex-direction:column;justify-content:flex-start}.v-bar i+i{background:#2e7d5b}.v-bar b{font:600 18px/1.1 var(--display);letter-spacing:-.04em}
+.v-run{list-style:none;margin:0;padding:0}.v-run li{position:relative;padding:0 0 18px 24px}.v-run li:before{content:"";position:absolute;left:0;top:1px;width:13px;height:13px;border-radius:50%;background:#7a1f45}.v-run li:not(:last-child):after{content:"";position:absolute;left:5.5px;top:14px;bottom:-1px;border-left:2px dotted #7a1f45}.v-run li:last-child{padding-bottom:0;font-weight:700}
+.v-bsod{aspect-ratio:4/3;background:#0b57c9;color:#fff;border-radius:12px;box-shadow:0 0 0 6px #1b2238;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between}.v-bsod b{font:400 34px/1 var(--ui)}.v-bsod span{font-size:12px}
+/* the record player */
+.tune{position:fixed;left:20px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:10px;align-items:flex-start;pointer-events:none}.tune>*{pointer-events:auto}
+.tcard{width:min(320px,calc(100vw - 32px));height:80px;border-radius:14px;overflow:hidden;background:#17233f;box-shadow:0 14px 34px rgba(20,28,60,.28)}.tcard iframe{display:block;border:0;width:100%}.tune:not(.show) .tcard{height:0;visibility:hidden}
+.tbtn{display:flex;align-items:center;gap:11px;border:0;border-radius:999px;padding:7px 18px 7px 7px;background:color-mix(in srgb,var(--panel) 95%,transparent);color:var(--ink);box-shadow:0 6px 22px rgba(30,40,80,.16);text-align:left}.tt b{display:block;font:600 14.5px/1.15 var(--ui)}.tt small{display:block;font-size:12.5px;opacity:.75;margin-top:2px}
+.tt em{display:none;font:600 14px/1 var(--ui)}@media(max-width:389px){.tt{display:none}.tbtn{padding:7px!important}}.tdisc{width:42px;height:42px;border-radius:50%;flex:none;background:radial-gradient(circle,#fff 0 6%,#ffb52e 7% 34%,transparent 35%),conic-gradient(from 20deg,transparent 12%,rgba(255,255,255,.35) 18%,transparent 24%,transparent 62%,rgba(255,255,255,.35) 68%,transparent 74%),repeating-radial-gradient(circle,#17191c 0 2px,#2a2e33 2.5px 3px);animation:spin 3.2s linear infinite paused}.tune.on .tdisc{animation-play-state:running}
+@media(prefers-reduced-motion:reduce){.tdisc{animation:none}}
+.whead{display:flex;align-items:center;gap:18px;margin-bottom:26px}.whead h2{font:400 38px/1 var(--serif);font-style:italic;margin:0;flex:1}
+.whead .search{flex:0 1 270px;height:42px;background:var(--panel);border:1px solid var(--line)}
+.wall .chips{justify-content:flex-start;padding:0 0 26px}.wall.one .chips{display:none}.wall .grid{padding:0;max-width:none;column-gap:22px;columns:4 250px}
+.chip{background:none;border:1px solid var(--line);font-weight:500}.chip::first-letter{text-transform:uppercase}.chip.on{background:var(--accent);color:#fff;border-color:transparent}
+.pin{margin-bottom:28px}.card{box-shadow:0 1px 2px rgba(40,40,70,.07),0 8px 22px rgba(40,40,70,.06)}.meta{padding:11px 4px 0}.meta h3{font-weight:500;font-size:14.5px}
+.pi .chipbd{position:relative}
+/* bag */
+.tote{position:relative;height:236px;margin:0 22px 6px;flex:none}
+.stuff>span{position:absolute;width:84px;height:84px;border-radius:14px;overflow:hidden;animation:drop .5s cubic-bezier(.2,1.3,.4,1) backwards}@keyframes drop{from{transform:translateY(-90px);opacity:0}}
+.film{position:absolute;inset:0;background:linear-gradient(100deg,rgba(143,169,222,.42),rgba(190,205,238,.3) 45%,rgba(143,169,222,.46));backdrop-filter:blur(3.5px);-webkit-backdrop-filter:blur(3.5px);clip-path:polygon(9% 0,24% 0,29% 30%,38% 35%,62% 35%,71% 30%,76% 0,91% 0,94% 34%,100% 95%,97% 100%,3% 100%,0 95%,6% 34%)}
+.drawer{background:var(--paper);overflow-y:auto}.drawer>*{flex:none}.dgrid{overflow:visible}.drawer footer{position:sticky;bottom:0;background:var(--paper);margin-top:auto;z-index:3}
+/* contact */
+.bye{text-align:center;padding:clamp(120px,18vh,200px) 28px 110px}.bye p{color:var(--muted);margin:14px 0 26px}
+.mail{font:500 clamp(19px,2.6vw,32px)/1.2 var(--display);letter-spacing:-.03em;color:var(--accent);text-decoration-thickness:1px;text-underline-offset:7px}
+
+.files h2{text-wrap:balance}.ths button>span,.peek>span,.stuff>span>span{zoom:.8}
+.chip[data-c="ai"]{text-transform:uppercase}
+
 /* dev mode */
 .close,.navp,.vx,.deck-big button,.pctrl button,.pinbtn,.mini{color:#111}
-body.dev{--ink:#e8ecff;--muted:#8f9bc4;--soft:#1a2340;--line:#26315a;--accent:#7aa2ff;--accent-soft:#1c2a55;color:var(--ink);background-color:#0a0f22;background-image:linear-gradient(rgba(122,162,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(122,162,255,.07) 1px,transparent 1px);background-size:32px 32px}
+body.dev{--paper:#0a0f22;--panel:#111933;--ink:#e8ecff;--muted:#8f9bc4;--soft:#1a2340;--line:#26315a;--accent:#7aa2ff;--accent-soft:#1c2a55;color:var(--ink);background-color:#0a0f22;background-image:linear-gradient(rgba(122,162,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(122,162,255,.07) 1px,transparent 1px);background-size:32px 32px}
 body.dev .top{background:rgba(10,15,34,.85)}
 body.dev .btn:hover,body.dev .boardbtn:hover,body.dev .kbtn:hover,body.dev .devbtn:hover,body.dev .logo:hover{background:#26315a}
 body.dev .devbtn{background:var(--accent);color:#0a0f22}
 body.dev .meta h3{font-family:var(--mono);font-weight:500;font-size:12.5px}
 body.dev .meta h3:before{content:"// ";color:var(--accent)}
-body.dev .profile h1:after{content:"_";color:var(--accent);animation:blink 1s steps(1) infinite}
-body.dev .profile .av{box-shadow:0 0 0 4px #0a0f22,0 0 0 6px var(--accent),0 0 30px rgba(122,162,255,.5)}
 body.dev .chip.on,body.dev .tab.on,body.dev .btn.dark,body.dev .save.on,body.dev .pin.saved .card:after{background:var(--accent);color:#0a0f22}
 body.dev .btn.red{background:var(--accent);color:#0a0f22}
 body.dev .palette,body.dev .check,body.dev .chat,body.dev .classes,body.dev .result,body.dev .mg button,body.dev .cmdk .box,body.dev .closeup,body.dev .drawer{background:#111933;border-color:#26315a;color:var(--ink)}
@@ -466,11 +609,8 @@ body.dev .pin:hover .card{box-shadow:0 0 0 1px rgba(122,162,255,.5),0 0 24px rgb
   .kbtn{display:none}
   .devbtn{height:40px;padding:0 10px}
   .closeup.wide .media{padding:64px 10px 10px}
-  .boards{grid-template-columns:repeat(2,1fr);gap:18px 10px;padding:18px 10px 60px}
-  .cover{height:118px;border-radius:14px}
   .story-face b{font-size:18px}
   .top{padding:10px;gap:6px}
-  .tab:not(.on),.me,.search kbd{display:none}
   .boardbtn span{display:none}
   .grid{columns:2;column-gap:10px;padding:0 10px 60px}
   .pin{margin-bottom:14px}
@@ -483,6 +623,20 @@ body.dev .pin:hover .card{box-shadow:0 0 0 1px rgba(122,162,255,.5),0 0 24px rgb
   .grid .game .leds small{font-size:8.5px}
   .grid .game .modes button{padding:6px 9px}
   .chips{justify-content:flex-start}
+  .navs{display:none}.top{padding:10px 12px}
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"w1 w2" "s1 s2" "mac mac" "g1 g2";padding:74px 16px 84px;row-gap:0;min-height:0;column-gap:10px}.col{display:contents}.w1{grid-area:w1}.w2{grid-area:w2}.w2 svg{width:88%;margin-left:auto}.s1{grid-area:s1;padding:0;font-size:13px}.s2{grid-area:s2;padding:0;text-align:right;font-size:13px}.mac{grid-area:mac;margin:20px auto 0;width:min(350px,90vw)}
+  .g1{grid-area:g1}.g2{grid-area:g2}.gads{flex-direction:column;align-items:center;gap:26px;margin-top:34px}.gad:nth-child(2){margin-top:0}.g2{flex-direction:column-reverse}.g2 .gad:nth-child(1){margin:0}.g-phone{width:84px}.g-bny{width:148px}.g-dive{width:168px}.g-mx{width:118px}.wires{display:none}.hills{height:46%}
+  .after{margin-top:-36px;border-radius:32px 32px 0 0}.lead{padding:46px 20px 0}.lead p{font-size:23px;text-wrap:pretty}
+  .stackw{padding:0 10px;margin-top:100px}.stackw>.sec{padding:0 10px;margin-bottom:28px}.sheet{top:58px;height:calc(100svh - 66px);padding-top:38px}.tab{font-size:12px;height:60px;padding:0 2px 24px;border-radius:13px 13px 0 0}.tab{left:calc(var(--i)*(100% - 8px)/6);width:calc((100% - 8px)/6 + 8px)}
+  .sbody{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px;padding:20px 18px 16px;border-radius:24px}.txt h3{font-size:35px;margin:6px 0 9px}.txt .role{font-size:13px}.txt p{font-size:15px;line-height:1.42}.nums{margin:14px 0;gap:18px}.nums b{font-size:23px}.nums small{font-size:12px;margin-top:4px}.txt .btn{padding:10px 16px;font-size:14px}
+  .artb .live{display:none}.artb .brd{width:min(82cqw,120cqh);left:50%;translate:-50% 0}.artb .scm{width:min(94cqw,140cqh);left:50%;translate:-50% 0}.artb .bigd{width:86cqmin;left:0}.artb .conn{padding:10px;border-radius:16px}.conn b{font-size:15px;margin:4px 0 2px}.conn small{font-size:11.5px}.artb .mxs{width:82cqmin;left:0}.rd{left:0;font-size:10.5px}.artb .pol{width:min(33cqw,46cqh)}
+  .exp{grid-template-columns:minmax(0,1fr);padding:110px 16px 0;gap:10px}.lany{margin-top:-130px;height:660px}.job:nth-child(n){width:94%}.job:nth-child(2){margin-left:auto}.job:nth-child(3){margin-left:0}.jb{grid-template-columns:minmax(0,1fr);gap:20px;font-size:15.5px}.viz{max-width:250px}.jl{padding:11px 13px;margin-right:4px;font-size:14px}.v-bar{height:96px}.v-bsod{width:140px}.tune{left:0;right:0;top:12px;bottom:auto;flex-direction:column-reverse;align-items:flex-end}.tbtn{margin-right:113px;padding:4px 12px 4px 5px;gap:6px;height:44px}.tt b,.tt small{display:none}.tt em{display:block}.tcard{margin-right:12px}.tdisc{width:30px;height:30px}.logo{font-size:15px;padding-left:9px;padding-right:12px;gap:6px}
+  .tape{flex-wrap:wrap;rotate:0deg;justify-content:flex-start;padding:16px 7%}.tapes{padding:0}.tape b{width:100%;margin:0 0 3px}.tape span,.tape button{font-size:15px}.tape span{padding:10px 6px}
+  .beyond{height:auto;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}.beyond .mid .sec{white-space:normal}.beyond .mid{position:static;translate:none;width:100%;grid-column:1/-1;order:-1;margin-bottom:16px}.shot{position:relative;left:0;top:0;width:100%}.shot img{aspect-ratio:1}.shot:nth-of-type(even){margin-top:26px;margin-bottom:-26px}.shot span{font-size:11.5px;padding:6px 9px;left:7px;bottom:7px}
+  .play{padding:0 16px}.pgrid{grid-template-columns:minmax(0,1fr);gap:26px}.pgrid .pin:nth-child(n){transform:none}
+  .wall{padding:84px 12px 0}.whead{flex-wrap:wrap;gap:12px}.whead h2{font-size:30px}.whead .search{flex:1 1 100%}.wall .grid{columns:2;column-gap:12px}footer.bye{padding:150px 20px 340px}.mail{font-size:19px}.ctl{font-size:12px}
+.artb .ph{height:min(84cqh,84cqw)}
+
   .scrim{padding:0 0 40px}
   .closeup{grid-template-columns:minmax(0,1fr);border-radius:0 0 28px 28px;min-height:0}
   .media{padding:70px 14px 20px;min-height:0}
@@ -496,49 +650,106 @@ body.dev .pin:hover .card{box-shadow:0 0 0 1px rgba(122,162,255,.5),0 0 24px rgb
 </style>
 </head>
 <body>
+<script src="intro.js"></script>
 
 <header class="top">
-  <button class="logo" id="logo" aria-label="home: show all pins">
-    <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#fff" stroke="#1f3a7a" stroke-width="5"><ellipse cx="50" cy="26" rx="14" ry="24"/><ellipse cx="50" cy="26" rx="14" ry="24" transform="rotate(72 50 50)"/><ellipse cx="50" cy="26" rx="14" ry="24" transform="rotate(144 50 50)"/><ellipse cx="50" cy="26" rx="14" ry="24" transform="rotate(216 50 50)"/><ellipse cx="50" cy="26" rx="14" ry="24" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="10" fill="#ffd36e"/></svg>
-  </button>
-  <button class="tab on" data-tab="home">home</button>
-  <button class="tab" data-tab="shuffle">shuffle ✦</button>
-  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-    <input id="q" type="search" autocomplete="off" aria-label="search jasmine's pins"><kbd>/</kbd></label>
-  <button class="kbtn" id="kbtn" aria-label="open command palette" title="command palette">⌘K</button>
-  <button class="devbtn" id="devbtn" aria-label="toggle dev mode" title="dev mode">&lt;/&gt;</button>
-  <button class="boardbtn" id="boardbtn" aria-label="open your board"><span>your board</span><b id="count">0</b></button>
-  <img class="me" src="assets/gallery/avatar.jpg" alt="">
+  <button class="logo" id="logo" aria-label="Home"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#fff" stroke="#1f3a7a" stroke-width="5"><ellipse cx="50" cy="26" rx="14" ry="24"/><ellipse cx="50" cy="26" rx="14" ry="24" transform="rotate(72 50 50)"/><ellipse cx="50" cy="26" rx="14" ry="24" transform="rotate(144 50 50)"/><ellipse cx="50" cy="26" rx="14" ry="24" transform="rotate(216 50 50)"/><ellipse cx="50" cy="26" rx="14" ry="24" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="10" fill="#ffd36e"/></svg><b>Jasmine Jacobs</b></button>
+  <span class="sp"></span>
+  <nav class="navs"><a class="lnk" href="#work" data-to="work">Work</a><a class="lnk" href="#experience" data-to="experience">Experience</a><a class="lnk" href="#skills" data-to="skills">Skills</a><a class="lnk" href="#play" data-to="play">Try things</a><a class="lnk" href="#contact" data-to="contact">Contact</a></nav>
+  <button class="kbtn" id="kbtn" aria-label="Search and commands" title="Search and commands">⌘K</button>
+  <button class="devbtn" id="devbtn" aria-label="Toggle dark dev mode" title="Dark dev mode">&lt;/&gt;</button>
+  <button class="boardbtn" id="boardbtn" aria-label="Open your bag"><span>Bag</span><b id="count">0</b></button>
 </header>
 
-<section class="profile">
-  <img class="av" src="assets/gallery/avatar.jpg" alt="Jasmine Jacobs">
-  <h1>Jasmine Jacobs</h1>
-  <div class="handle">@nvmo0j · cs @ penn state · class of ’27</div>
-  <p class="bio">i build things people <em>actually use</em>: a 5.0★ iOS app, data pipelines, AI tools and a little hardware. save the pins you like, then send me your board 🌼</p>
-  <div class="nums"><span><b>3</b> internships</span><span><b>1</b> shipped app</span><span><b>256</b> matrix pairs</span><span><b>1</b> club i run</span></div>
-  <div class="acts">
-    <button class="btn red" id="follow">follow</button>
-    <a class="btn" href="mailto:jasminejacobs11@icloud.com">message</a>
-    <a class="btn" href="https://www.linkedin.com/in/jasmine-jacobs-2ab8342bb/" target="_blank" rel="noopener">linkedin ↗</a>
-    <a class="btn" href="https://github.com/nvmo0j" target="_blank" rel="noopener">github ↗</a>
+<div class="stagehand">
+<canvas class="hills" aria-hidden="true"></canvas>
+<section class="hero">
+  <h1 class="vh">Jasmine Jacobs</h1>
+  <svg class="wires" aria-hidden="true"></svg>
+  <div class="col">
+    <div class="word w1" aria-hidden="true"></div>
+    <p class="side s1">CS major, math minor<br>Penn State, class of 2027</p>
+    <div class="gads g1">
+      <button class="gad" data-k="0"><span class="g-phone"><img src="assets/rider-report/screen-1.jpg" alt=""></span><b>Rider Report</b></button>
+      <button class="gad" data-k="1"><span class="g-bny"><strong>740K+</strong><small>records, 86.9% patchable</small><i class="minid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></i></span><b>BNY data pipeline</b></button>
+    </div>
   </div>
-  <div class="ptabs" role="tablist"><button class="on" data-v="created" role="tab">created</button><button data-v="boards" role="tab">boards</button></div>
+  <div class="mac">
+    <div class="case">
+      <div class="bezel"><div class="screen-in" id="screen">
+        <div class="os"><div class="bar"><b>jasmine</b><button id="sky" aria-label="Change the sky" title="Change the sky"></button></div>
+          <div class="win"><div class="wt"><span id="wname">mission.txt</span><i></i></div><div class="wb"><span class="art"></span><p id="wtext" aria-live="polite">I use data to look out for people.</p></div></div></div>
+        <div class="glass"></div></div></div>
+      <div class="chin">
+        <button class="ctl" id="k1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-3-2-3-6 0-8 3 2 3 6 0 8zM12 12c-2 3-6 3-8 1 2-3 5-4 8-1zM12 12c3-3 6-2 8 1-2 2-6 2-8-1zM12 12c1 3 0 6-1 8"/></svg></i>Blossom</button>
+        <button class="ctl" id="k2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg></i>Sky</button>
+        <button class="ctl" id="k3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01"/></svg></i>Surprise me</button>
+        <button class="ctl" id="slot"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.500-5.300M5 4v4h4"/></svg></i>Replay</button></div>
+      <span class="stk s-a">AB = BA</span>
+    </div>
+    <div class="kb"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><button data-to="work">Work</button><button data-to="experience">Experience</button><button data-to="skills">Skills</button><button data-to="contact">Contact</button></div>
+  </div>
+  <div class="col">
+    <div class="word w2" aria-hidden="true"></div>
+    <p class="side s2">Software, data and AI roles<br>New grad, from May 2027</p>
+    <div class="gads g2">
+      <div class="gad" id="gdive"><span class="g-dive"></span><b>Daily Dive, building now</b></div>
+      <button class="gad" data-k="3"><span class="g-mx"></span><b>AB = BA research</b></button>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="after">
+<svg class="seam" style="right:4%;top:-86px" aria-hidden="true"></svg>
+<section class="lead">
+  <p>I build <em>data pipelines</em>, <em>iOS apps</em> and <em>AI tools</em>. At BNY I built a weekly pipeline that cleaned and validated 740K+ vulnerability records. Before that, I helped launch Rider Report, a 5.0★ safety app for Chicago train riders.</p>
+  <div class="acts"><a class="btn red" href="mailto:jasminejacobs11@icloud.com">Get in touch</a><a class="btn" href="https://www.linkedin.com/in/jasmine-jacobs-2ab8342bb/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/nvmo0j" target="_blank" rel="noopener">GitHub ↗</a></div>
 </section>
 
-<nav class="chips" id="chips" aria-label="filter pins"></nav>
-<div class="bfilter" id="bfilter"><button class="btn dark" id="bclear" aria-label="clear filter and show all pins"><span></span> &nbsp;✕ show all pins</button></div>
-<main class="grid" id="grid"></main>
-<section class="boards" id="boards" aria-label="jasmine's boards"></section>
-<div class="empty" id="empty"><b>no pins for “<span id="eq"></span>”</b>try swift, data, research, photos or hire<br><button class="btn dark" id="eall" style="margin-top:14px">show all pins</button></div>
+<section class="stackw" id="work" aria-label="Selected work"><h2 class="sec">Selected <em>work</em></h2><div id="stack"></div></section>
+
+<section class="exp" id="experience">
+  <svg class="seam" data-f="1" style="left:36%;top:-52px" aria-hidden="true"></svg>
+  <div class="lany" id="lany"><div class="strap"><span>✿ Jasmine Jacobs ✿ Penn State</span></div><div class="clip"></div><div class="idb"><img src="assets/gallery/avatar.jpg" alt="Jasmine Jacobs" draggable="false"><b>Jasmine Jacobs</b><small>B.S. Computer Science, math minor<br>Penn State, May 2027</small></div></div>
+  <div><h2 class="sec">Where I’ve <em>worked</em></h2><div class="jobs">
+    <article class="job"><p class="at"><span>BNY, Pittsburgh</span><span>June – August 2026</span></p><div class="jb"><div><h3>The backlog grew for three weeks. Then it shrank.</h3><p class="rl">Infrastructure Production Services Intern</p><p>I asked managers what they needed to see, then built the pipeline that turned 740K+ security records into a weekly answer. I presented it to executive leadership, and the backlog dropped by 24,280.</p><button class="jl" data-open="story-bny">See the summer</button><button class="jl" data-open="conn">BNYConnect</button></div><div class="viz v-bar" role="img" aria-label="420K new findings, 394K fixed"><i style="--h:100%"><b>420K</b>new</i><i style="--h:93.8%"><b>394K</b>fixed</i></div></div></article>
+    <article class="job"><p class="at"><span>Everyone Can Code Chicago</span><span>September 2024 – August 2025</span></p><div class="jb"><div><h3>Three sprints, one App Store launch, and a pitch to Apple.</h3><p class="rl">Software Engineering Intern and Teaching Assistant</p><p>I built the live map and anonymous reports in Rider Report, plus a one-tap call to 911. Then I hunted down bugs until crashes fell 25%, and presented the app to the City of Chicago and Apple.</p><button class="jl" data-open="rider">See the app</button></div><ol class="viz v-run"><li>Sprint 1</li><li>Sprint 2</li><li>Sprint 3</li><li>App Store 5.0★</li></ol></div></article>
+    <article class="job"><p class="at"><span>SDI Presence, Chicago</span><span>June – August 2024</span></p><div class="jb"><div><h3>The summer the screens went blue.</h3><p class="rl">Information Technology Intern</p><p>I worked in the data center at Chicago’s Public Safety Headquarters, retiring old servers and scripting the repetitive jobs in Python and PowerShell. When the CrowdStrike outage hit, I shadowed the response.</p></div><div class="viz v-bsod" aria-hidden="true"><b>:(</b><span>July 19, 2024</span></div></div></article>
+  </div></div>
+</section>
+
+<section class="tapes" id="skills" aria-label="Skills"></section>
+<p class="tnote">Tap an outlined skill to see the projects that use it.</p>
+
+<section class="beyond" id="beyond"><div class="mid"><h2 class="sec">Beyond the <em>work</em></h2><p>President of Girls Who Code at Penn State, and a member of ColorStack, the National Society of Black Engineers, the Society of Women Engineers and the Association of Women in Computing.</p></div></section>
+
+<section class="play" id="play"><svg class="seam" style="left:-6%;top:-165px" aria-hidden="true"></svg><h2 class="sec">Go ahead, <em>try things</em></h2><div class="pgrid" id="pgrid"></div><button class="btn" id="seeall"></button></section>
+
+<section class="wall" id="wall">
+  <div class="whead"><button class="btn" id="wback">← Back</button><h2 id="wtitle"></h2>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" aria-label="Search projects"><kbd>/</kbd></label></div>
+  <nav class="chips" id="chips" aria-label="Filter projects"></nav>
+  <main class="grid" id="grid"></main>
+  <div class="empty" id="empty"><b>Nothing for “<span id="eq"></span>”</b>Try Swift, data, research or hardware<br><button class="btn dark" id="eall" style="margin-top:14px">Show everything</button></div>
+</section>
+
+<div class="tune" id="tune"><div class="tcard" id="tcard"><div id="tslot"></div></div><button class="tbtn" aria-label="Play Afro Jazz"><span class="tdisc"></span><span class="tt"><b>Afro Jazz</b><small>Play music</small><em>Play</em></span></button></div>
+<footer class="bye" id="contact"><canvas class="hills" aria-hidden="true"></canvas>
+  <h2>Let’s <em>talk</em></h2>
+  <p>I’m looking for software engineering, data and AI roles starting in 2027.</p>
+  <a class="mail" href="mailto:jasminejacobs11@icloud.com">jasminejacobs11@icloud.com</a>
+</footer>
+</div>
 
 <div class="dscrim" id="dscrim"></div>
-<aside class="drawer" id="drawer" aria-label="your board">
-  <header><div><h2 id="bname" contenteditable="true" spellcheck="false">people i want to hire</h2><small id="bsub">0 pins · tap the title to rename it</small></div>
-    <button class="icon" id="dclose" aria-label="close board">✕</button></header>
+<aside class="drawer" id="drawer" aria-label="Your bag">
+  <header><div><h2 id="bname" contenteditable="true" spellcheck="false">People to hire</h2><small id="bsub"></small></div>
+    <button class="icon" id="dclose" aria-label="Close bag">✕</button></header>
+  <div class="tote" id="tote" aria-hidden="true"></div>
   <div class="dgrid" id="dgrid"></div>
   <div class="sugg2" id="sugg2"></div>
-  <footer><a class="btn red" id="send" href="#">send this board to jasmine 💌</a><button class="btn" id="clear">clear board</button></footer>
+  <footer><a class="btn red" id="send" href="#">Send this bag to Jasmine</a><button class="btn" id="clear">Empty it</button></footer>
 </aside>
 <div class="toast" id="toast"></div>
 <div class="msg" id="msg" hidden><form class="box" role="dialog" aria-label="message jasmine">
@@ -548,13 +759,11 @@ body.dev .pin:hover .card{box-shadow:0 0 0 1px rgba(122,162,255,.5),0 0 24px rgb
   <div class="acts"><a class="btn dark" id="msgmail" href="#">open my email app</a><a class="btn" id="msggm" href="#" target="_blank" rel="noopener">gmail ↗</a><button type="button" class="btn" id="msgcp">copy</button></div>
   <div class="addr">or write to jasminejacobs11@icloud.com</div>
 </form></div>
-<div class="cmdk" id="cmdk" hidden><div class="box" role="dialog" aria-label="command palette"><input id="cmdq" placeholder="type a command or search pins…" autocomplete="off" spellcheck="false"><div class="list" id="cmdl" role="listbox"></div><div class="foot">↑ ↓ move · enter run · esc close · try “dev”, “deck” or “sql”</div></div></div>
+<div class="cmdk" id="cmdk" hidden><div class="box" role="dialog" aria-label="command palette"><input id="cmdq" placeholder="Search projects or type a command…" autocomplete="off" spellcheck="false"><div class="list" id="cmdl" role="listbox"></div><div class="foot">↑ ↓ move · enter run · esc close · try “dev”, “deck” or “sql”</div></div></div>
 
 <script>
 const EMAIL = "jasminejacobs11@icloud.com";
 const LINKEDIN = "https://www.linkedin.com/in/jasmine-jacobs-2ab8342bb/";
-/* EDIT: swap for your exact song (Spotify → Share → Embed) */
-const SPOTIFY = "https://open.spotify.com/embed/album/4iNsaMhhGKcCELGl8kOW4e?utm_source=generator&theme=0";
 const G = (f) => `assets/gallery/${f}.jpg`, RR = (i) => `assets/rider-report/screen-${i}.jpg`;
 const DECK = (i, t) => `assets/rider-report/deck/${t ? "thumb" : "slide"}-${String(i).padStart(2, "0")}.jpg`;
 const DECK_CAP = ["Rider Report · Alika Nicosia-Stone, Kevin Retzloff, Jasmine Jacobs", "our mission: empowering CTA riders, one report at a time", "when you take public transit, what’s your main concern?", "the issue: safety on CTA trains", "why an app? L.A. saw big improvements in its transit system", "Rider Report: stay informed, stay protected", "current objective: show Chicago politicians the rise in crime on CTA trains", "reporting: a forum for riders to keep the community informed", "view all reports: awareness of how often riders feel unsafe", "the map: incident locations at a glance, fully anonymous", "future goals: reach city colleges and high schools, grow our stats", "“together, we’re not just riders, we’re the change Chicago transit needs”", "download Rider Report + visit our website", "thank you!"];
@@ -624,108 +833,100 @@ function pop(f = 1) { try { actx ||= new AudioContext(); const o = actx.createOs
    board: which of my boards it lives on · tags: what search + chips match
    face(): how it looks in the grid · detail: the closeup              */
 const PINS = [
-  { id: "google", board: "career era", tags: ["photos", "career"], img: G("google-nyc"), title: "visiting google nyc ✦",
+  { id: "google", board: "Leadership", tags: ["photos", "career"], img: G("google-nyc"), title: "visiting google nyc ✦",
     detail: { h: "google <em>nyc</em>", p: "visiting Google’s New York office. yes, i took the neon-sign picture." } },
-  { id: "maze", board: "about me", tags: ["photos", "about", "fun"], img: G("corn-maze"), title: "corn maze season 🌽",
-    detail: { h: "corn maze <em>season</em>", p: "fall, a corn maze, and the date stamp to prove it. trying to have as much fun as possible my senior year!" } },
-  { id: "rider", board: "apps i built", tags: ["apps", "swift", "ios"], img: RR(1), badge: "5.0★ app store", title: "Rider Report: an iOS app for CTA riders",
+  { id: "rider", board: "Apps and AI", tags: ["apps", "swift", "ios"], img: RR(1), badge: "5.0★ app store", title: "Rider Report: an iOS app for CTA riders",
     detail: { h: "rider <em>report</em>", media: "phone",
       p: "An iOS app for Chicago CTA riders to share live updates and safety reports, built with Everyone Can Code Chicago (2024–25), my first shipped app. I built the real-time map view in SwiftUI + Firestore with location filtering and one-tap 911, redesigned the Firestore data model, fixed the bugs behind most crashes, and made the App Store screenshots you’re swiping.",
       stats: [["5.0★", "app store"], ["−40%", "refresh latency"], ["−25%", "crash rate"]],
       links: [["App Store ↗", "https://apps.apple.com/us/app/rider-report-a-cta-train-app/id6738873627"], ["🔒 request code access", `mailto:${EMAIL}?subject=Access%20to%20Rider%20Report%20code`]] } },
-  { id: "ghc", board: "career era", tags: ["photos", "career", "community", "conference"], img: G("grace-hopper"), badge: "fully funded scholar", title: "grace hopper celebration ’24 ✦",
+  { id: "ghc", board: "Leadership", tags: ["photos", "career", "community", "conference"], img: G("grace-hopper"), badge: "fully funded scholar", title: "grace hopper celebration ’24 ✦",
     detail: { h: "grace hopper <em>celebration</em>", p: "i went to the 2024 Grace Hopper Celebration as an AnitaB.org scholar. they fully funded my trip: conference ticket, hotel and food.",
       stats: [["ticket", "covered"], ["stay", "covered"], ["food", "covered"]] } },
-  { id: "game", board: "hardware lab", tags: ["hardware", "coursework", "school", "fun", "game"], kind: "game", badge: "CMPEN 270", title: "play my final hardware project",
+  { id: "game", board: "Hardware", tags: ["hardware", "coursework", "school", "fun", "game"], kind: "game", badge: "CMPEN 270", title: "play my final hardware project",
     detail: { h: "reaction time <em>game</em>", video: "assets/coursework/reaction-game.mp4", poster: "assets/coursework/reaction-game.jpg",
       p: "my final design project for CMPEN 270, built from logic chips on a breadboard with no code. a 3-bit synchronous counter loops through eight states while two LEDs call out safe and danger zones. hit react on green, never on red. this version follows the same easy and hard mode rules as the board; scoring and the speed-up are extra.",
       stats: [["3", "JK flip-flops"], ["8", "states"], ["2", "game modes"]],
       list: ["worked out the truth tables, K-maps and state diagram by hand before wiring anything", "reused spare gates across the logic to get by with one less chip", "toughest bug: floating preset and clear pins on the flip-flops. tying them high fixed it"],
       foot: "the video is the real board running both modes (no sound)." } },
-  { id: "term", board: "tech", tags: ["code", "fun", "skills"], kind: "term", title: "try typing help",
+  { id: "term", board: "Apps and AI", tags: ["code", "fun", "skills"], kind: "term", title: "try typing help",
     detail: { h: "jasmine <em>terminal</em>", p: "a tiny shell that knows about me. try whoami, skills, projects, hire or help.", media: "term" } },
-  { id: "chat", board: "about me", tags: ["about", "ai", "fun"], kind: "chat", title: "ask jasmine.ai anything",
+  { id: "chat", board: "Apps and AI", tags: ["about", "ai", "fun"], kind: "chat", title: "ask jasmine.ai anything",
     detail: { h: "ask <em>jasmine.ai</em>", p: "a little AI version of me. ask about my projects, internships, research or what i’m looking for." } },
-  { id: "quote", board: "about me", tags: ["about"], kind: "quote", title: "my whole philosophy, honestly",
-    detail: { h: "build things people <em>actually use</em>", p: "every project i pick has a real person on the other end: a CTA rider, an engineer staring at 740K vulnerability records, a new hire looking for a mentor." } },
-  { id: "story-bny", board: "career era", tags: ["career", "data", "python", "story"], kind: "story", title: "idea pin: my summer at BNY",
+  { id: "story-bny", board: "Experience", tags: ["career", "data", "python", "story"], kind: "story", title: "idea pin: my summer at BNY",
     slides: [
       { img: G("bny-orientation"), k: "01 · day one", t: "orientation in <em>pittsburgh</em>. infrastructure production services intern." },
-      { bg: "linear-gradient(160deg,#0d2a57,#4a7fd6)", big: "740K+", k: "02 · the data", t: "vulnerability records every week, cleaned by my pipeline: Python, Qlik and Docker." },
-      { bg: "linear-gradient(160deg,#14421a,#59b55f)", big: "86.9%", k: "03 · the routing", t: "my routing framework sent each record to a team that could <em>actually patch</em> it." },
-      { bg: "linear-gradient(160deg,#0b1633,#1f3a7a)", big: "−24,280", k: "04 · the backlog", t: "records off the backlog, which i helped cut." } ],
+      { bg: "linear-gradient(160deg,#0d2a57,#4a7fd6)", big: "740K+", k: "02 · the data", t: "vulnerability records, cleaned and validated by my weekly pipeline: Python, Qlik and Docker." },
+      { bg: "linear-gradient(160deg,#14421a,#59b55f)", big: "86.9%", k: "03 · the routing", t: "patchable. my framework separated what can be <em>patched automatically</em> from what needs an engineer." },
+      { bg: "linear-gradient(160deg,#0b1633,#1f3a7a)", big: "−24,280", k: "04 · the backlog", t: "records off the backlog (3.1%), after three straight weeks of growth." } ],
     detail: { p: "four pages on my BNY infrastructure production services internship: the pipeline, the routing framework and the backlog." } },
-  { id: "matrix", board: "research", tags: ["research", "math", "fun"], kind: "matrix", title: "tap shuffle: do these commute?",
+  { id: "matrix", board: "Research", tags: ["research", "math", "fun"], kind: "matrix", title: "tap shuffle: do these commute?",
     detail: { h: "how often does <em>AB = BA?</em>", media: "lab",
       p: "Matrix multiplication usually isn’t commutative. So how often does AB = BA if you check every 2×2 matrix with entries in {0, 1}? That’s 16 matrices and 256 ordered pairs. I tested all of them in Python with NumPy. My hypothesis was under 25%. Pick two, or run all 256.",
       foot: "mentored by Robert A. Zambanini, Jr. · penn state" } },
-  { id: "present", board: "research", tags: ["research", "photos", "math"], img: G("presenting-research"), title: "explaining AB = BA to a fellow student", rel: "matrix",
+  { id: "present", board: "Research", tags: ["research", "photos", "math"], img: G("presenting-research"), title: "explaining AB = BA to a fellow student", rel: "matrix",
     detail: { h: "presenting my <em>research</em>", p: "poster 13 was mine. i walked another student through how often matrices commute, laptop in hand. this photo of it ended up framed on a wall." } },
-  { id: "fit", board: "about me", tags: ["photos", "about"], img: G("mirror-selfie"), title: "fit check ✓",
-    detail: { h: "fit <em>check</em>", p: "study break! gray tee, black pants, lace phone case. the only way to survive exams." } },
-  { id: "palette", board: "about me", tags: ["design", "fun"], kind: "palette", title: "my palette (tap to copy a color)",
-    detail: { h: "my <em>palette</em>", p: "jasmine white, a little raspberry, butter yellow, sky and lilac. tap any swatch to copy its hex code." } },
-  { id: "gwc", board: "leadership", tags: ["photos", "leadership", "community"], img: G("gwc-psu"), title: "girls who code @ penn state 💜",
+  { id: "gwc", board: "Leadership", tags: ["photos", "leadership", "community"], img: G("gwc-psu"), title: "girls who code @ penn state 💜",
     detail: { h: "girls who code <em>@ psu</em>", p: "i’m president of Girls Who Code at Penn State: workshops, mentorship, and making the CS building feel a little more like ours." } },
-  { id: "code", board: "research", tags: ["code", "research", "python"], kind: "code", title: "the whole experiment, in 9 lines", rel: "matrix",
+  { id: "code", board: "Research", tags: ["code", "research", "python"], kind: "code", title: "the whole experiment, in 9 lines", rel: "matrix",
     detail: { h: "the <em>code</em>", p: "brute force is underrated when the search space is 256. this is the core loop behind the research.", media: "code" } },
-  { id: "pitch", board: "apps i built", tags: ["apps", "ios", "deck", "presentation"], img: DECK(1), badge: "▶ 14 slides", title: "the full Rider Report pitch deck", rel: "rider",
+  { id: "pitch", board: "Apps and AI", tags: ["apps", "ios", "deck", "presentation"], img: DECK(1), badge: "▶ 14 slides", title: "the full Rider Report pitch deck", rel: "rider",
     detail: { h: "the pitch <em>deck</em>", media: "deck", p: "all 14 slides we presented to the City of Chicago and Apple: the problem, why an app, every feature, and what’s next. click, swipe or use your arrow keys." } },
-  { id: "nerd", board: "about me", tags: ["about", "ai", "hardware"], kind: "check", title: "currently nerding out on",
-    detail: { h: "currently <em>nerding out</em> on", p: "AI agents (this site is getting a real AI version of me), Raspberry Pi, data/software, and the Bloomberg Terminal: real-time data in one very dense screen." } },
-  { id: "music", board: "about me", tags: ["fun", "music"], kind: "music", title: "what i code to",
-    detail: { h: "what i <em>code to</em>", p: "afro jazz, slowed down. logged into spotify? you get full songs; otherwise it’s a 30-second preview.", media: "music" } },
-  { id: "poster", board: "research", tags: ["research", "photos", "math"], img: G("research-poster"), title: "AB = BA, the poster", rel: "matrix",
+  { id: "poster", board: "Research", tags: ["research", "photos", "math"], img: G("research-poster"), title: "AB = BA, the poster", rel: "matrix",
     detail: { h: "the <em>poster</em>", p: "32.03% of pairs commute: 82 out of 256. my hypothesis (under 25%) was wrong, which was the fun part." } },
-  { id: "conn", board: "tech", tags: ["ai", "career", "python"], kind: "gen", title: "BNYConnect: AI that matches coworkers", rel: "bny",
+  { id: "conn", board: "Experience", tags: ["ai", "career", "python"], kind: "gen", title: "BNYConnect: AI that matches coworkers", rel: "bny",
     detail: { h: "BNY<em>Connect</em>", p: "an AI prototype that matches employees by embedding-based similarity across skills, hobbies and mentorship goals. i prompt-engineered Devin, an autonomous coding agent, to build the first version through GitLab CI/CD." } },
-  { id: "spark", board: "career era", tags: ["photos", "career", "community"], img: G("spark-group"), badge: "discover × capital one", title: "finding my spark @ discover ✦", rel: "bean",
+  { id: "spark", board: "Leadership", tags: ["photos", "career", "community"], img: G("spark-group"), badge: "discover × capital one", title: "finding my spark @ discover ✦", rel: "bean",
     detail: { h: "sophomore <em>spark</em>", extra: G("spark-friends"), extraAlt: "Jasmine with five other SPARK students", p: "three days at Discover in Riverwoods for the Sophomore SPARK program, meeting students from all over the country. Capital One was taking over Discover around the time i visited, so you’ll see me mention both.",
       foot: "second photo: from Discover’s careers site." } },
-  { id: "bean", board: "career era", tags: ["photos", "career"], img: G("bean-chicago"), title: "the bean at night, chicago", rel: "spark",
+  { id: "bean", board: "Leadership", tags: ["photos", "career"], img: G("bean-chicago"), title: "the bean at night, chicago", rel: "spark",
     detail: { h: "the bean, <em>chicago</em>", p: "exploring chicago at night with other college students in the Discover × Capital One Sophomore SPARK program.", links: [["more in my linkedin post ↗", LINKEDIN + "recent-activity/all/"]] } },
-  { id: "pi", board: "tech", tags: ["hardware", "code", "fun"], kind: "pi", title: "now building: raspberry pi 5 ??",
+  { id: "pi", board: "Hardware", tags: ["hardware", "code", "fun"], kind: "pi", title: "now building: raspberry pi 5 ??",
     detail: { h: "now <em>building</em>", p: "a Raspberry Pi 5 project: a tiny computer you can wire things to. part hardware, part code, fully a surprise for now. pin this and check back." } },
-  { id: "sdi", board: "career era", tags: ["career", "code"], kind: "job", dark: true, job: ["SDI Presence · IT", "summer 2024 · chicago", ["data center ops for Chicago Public Safety HQ", "server decommissioning + inventory", "was there for the CrowdStrike outage 😅"]], title: "crash course in critical systems",
+  { id: "sdi", board: "Experience", tags: ["experience", "career", "code"], kind: "job", dark: true, job: ["SDI Presence · IT", "summer 2024 · chicago", ["data center ops for Chicago Public Safety HQ", "server decommissioning + inventory", "was there for the CrowdStrike outage 😅"]], title: "crash course in critical systems",
     detail: { h: "SDI <em>presence</em>", p: "my first internship: data center operations for Chicago’s Public Safety HQ. Python and PowerShell automation, server decommissioning, asset inventory, and a front-row seat to the CrowdStrike outage." } },
-  { id: "wat", board: "school", tags: ["school", "coursework", "database", "sql", "java", "code"], img: "assets/coursework/we-are-tours-schema.png", badge: "CMPSC 431W", title: "We Are Tours: a 15-table 3NF database",
+  { id: "dive", board: "Apps and AI", tags: ["apps", "swift", "code"], kind: "dive", title: "Daily Dive, my first Mac app",
+    detail: { h: "Daily <em>Dive</em>", p: "A small Mac app that lives in the menu bar. Click the star and a popup opens with your daily games and a record player for your music. I’m building it in SwiftUI, one step at a time, to learn how Mac apps work. This is a clickable version of my design.",
+      list: ["Working now: the menu bar star, the popup and four game buttons that open in your browser", "Next: marking a game as played, then the record player for Spotify and Apple Music", "No accounts or servers. Everything stays on your Mac"] } },
+  { id: "valley", board: "Coursework", tags: ["coursework", "database", "sql", "data"], kind: "valley", title: "Valley Manufacturing database",
+    detail: { h: "Valley <em>Manufacturing</em>", p: "I turned a company’s business requirements into an ER diagram and a relational schema of 6 tables, then loaded test data and answered business questions in SQL.", list: ["Composite keys, foreign keys and integrity constraints", "Joins, subqueries and aggregates", "Apache Derby and NetBeans, fall 2026"] } },
+  { id: "wat", board: "Coursework", tags: ["school", "coursework", "database", "sql", "java", "code"], img: "assets/coursework/we-are-tours-schema.png", badge: "CMPSC 431W", title: "We Are Tours: a 15-table 3NF database",
     detail: { h: "we are <em>tours</em>", p: "my Database Management (CMPSC 431W) project: a fully normalized relational database for a fictional company running guided land tours across the US. it tracks employees, certifications, vehicles, routes, customers and bookings, plus the messy on-the-road stuff: mid-tour crew substitutions, nearby medical facilities, accessibility features and overtime-gated tour extensions.",
       stats: [["15", "tables"], ["3NF", "normalized"], ["10", "SQL queries"]],
       list: ["normalized to 3NF by moving the CDL class into its own VEHICLE_TYPE table, removing a transitive dependency", "10 questions answered in SQL: composite-key joins, self-joins, subqueries, GROUP BY", "a Java (JDBC) app that recommends tours by start city, using PreparedStatement so user input never touches the SQL", "built and tested on Apache Derby in NetBeans"],
       links: [["view on github ↗", "https://github.com/nvmo0j/we_are_tours"]] } },
-  { id: "sql", board: "school", tags: ["school", "coursework", "database", "sql", "code", "fun"], kind: "sql", title: "pick a question, watch the SQL type itself", rel: "wat",
+  { id: "sql", board: "Coursework", tags: ["school", "coursework", "database", "sql", "code", "fun"], kind: "sql", title: "pick a question, watch the SQL type itself", rel: "wat",
     detail: { h: "10 questions, <em>10 queries</em>", p: "every question i asked the We Are Tours database, with the exact SQL from my repo. pick one.", links: [["queries.sql on github ↗", "https://github.com/nvmo0j/we_are_tours/blob/HEAD/sql/queries.sql"]] } },
-  { id: "gh", board: "tech", tags: ["code", "github", "live", "tech"], kind: "gh", title: "live from my github",
+  { id: "gh", board: "Apps and AI", tags: ["code", "github", "live", "tech"], kind: "gh", title: "live from my github",
     detail: { h: "live from <em>github</em>", p: "pulled from GitHub’s public API when you open this page: my recent pushes, an activity grid, and my repos.", links: [["github.com/nvmo0j ↗", "https://github.com/nvmo0j"]] } },
-  { id: "parser", board: "school", tags: ["code", "python", "coursework", "school", "compilers"], kind: "lexer", title: "my parser, catching bad code",
+  { id: "parser", board: "Coursework", tags: ["code", "python", "coursework", "school", "compilers"], kind: "lexer", title: "my parser, catching bad code",
     detail: { h: "a parser with <em>opinions</em>", p: "for CMPSC 461 i wrote a lexer, a recursive-descent parser and a type checker in Python for a small teaching language. pick a program: the tokens and verdicts are recorded from my actual code.",
       list: ["turns source text into tokens, then into a syntax tree", "keeps a stack of scopes so variables only live inside their block", "rejects type mistakes, like doing math on a Boolean"] } },
-  { id: "story-hw", board: "hardware lab", tags: ["hardware", "coursework", "school", "photos", "story"], kind: "story", title: "idea pin: from one chip to a whole game", rel: "game", cover: "assets/coursework/decoder-board.jpg",
+  { id: "story-hw", board: "Hardware", tags: ["hardware", "coursework", "school", "photos", "story"], kind: "story", title: "idea pin: from one chip to a whole game", rel: "game", cover: "assets/coursework/decoder-board.jpg",
     slides: [
       { img: "assets/coursework/first-circuit.jpg", k: "01 · lab one", t: "one OR gate, one battery. the light came <em>on</em>." },
       { img: "assets/coursework/decoder-board.jpg", k: "02 · leveling up", t: "a decoder, four chips and a lot more jumper wire." },
       { img: "assets/coursework/reaction-game.jpg", k: "03 · the final", t: "a playable reaction game. it’s <em>pinned here</em> too, go try it." } ],
     detail: { p: "my CMPEN 270 semester in three breadboards." } },
-  { id: "classes", board: "school", tags: ["school", "coursework", "math", "code"], kind: "classes", title: "classes that shaped me",
+  { id: "classes", board: "Coursework", tags: ["school", "coursework", "math", "code"], kind: "classes", title: "classes that shaped me",
     detail: { h: "classes i’ve <em>taken</em>", p: "CS major, math minor. here’s some of what i made along the way.",
       list: ["<b>databases</b> (CMPSC 431W): We Are Tours, a 15-table database with a Java app", "<b>digital design</b> (CMPEN 270): logic gates, multiplexers, decoders, CMOS and the reaction game", "<b>programming languages</b> (CMPSC 461): lexer, parser and type checker in Python", "<b>java labs</b>: a Swing pie chart of operating systems and a small powers calculator", "<b>intro python</b> (CMPSC 131): file handling, sets and simple statistics", "also: data structures & algorithms, systems programming, computer organization, linear algebra and probability"] } },
-  { id: "hire", board: "about me", tags: ["hire", "about", "career"], kind: "hire", title: "available may 2027 ✦",
-    detail: { h: "let’s <em>talk</em>", p: "i’m looking for software engineering, data and AI roles: 2027 new grad and internships. if a few of these pins felt like a good find, send me your board.",
-      links: [["email me", `mailto:${EMAIL}`], ["linkedin ↗", LINKEDIN], ["github ↗", "https://github.com/nvmo0j"]] } },
 ];
+/* one voice for the whole page: sentence case, proper names */
+const NAMES = [[/\bi\b(?![.])/g, "I"], [/\bpenn state\b/gi, "Penn State"], [/\bchicago\b/g, "Chicago"], [/\bpittsburgh\b/g, "Pittsburgh"], [/\bnyc\b/g, "NYC"], [/\bpsu\b/g, "PSU"], [/\bcs\b/g, "CS"], [/\bjava\b/g, "Java"], [/\bgithub\b(?!\.com|\/)/g, "GitHub"], [/\blinkedin\b(?!\.com|\/)/g, "LinkedIn"], [/\bjasmine\b(?!\.ai|jacobs|@)/g, "Jasmine"], [/\bdiscover\b(?= ✦| ×)/g, "Discover"], [/\bcapital one\b/g, "Capital One"], [/\bgirls who code\b/gi, "Girls Who Code"], [/\bgrace hopper\b/gi, "Grace Hopper"], [/\bgoogle\b/g, "Google"], [/\braspberry pi\b/gi, "Raspberry Pi"], [/\brider report\b/gi, "Rider Report"], [/\bmay 2027\b/g, "May 2027"], [/ (✦|💜|🌽|\?\?)$/g, ""]];
+const proper = (t) => NAMES.reduce((x, [a, b]) => x.replace(a, b), t).replace(/^((?:<[^>]+>)*)([a-z])(?!OS\b)/, (m, a, b) => a + b.toUpperCase()).replace(/([.!?]\s+)([a-z])(?!OS\b)/g, (m, a, b) => a + b.toUpperCase());
+for (const p of PINS) { if (p.id === "rider") p.detail.h = "Rider <em>Report</em>"; if (p.id === "sdi") p.detail.h = "SDI <em>Presence</em>"; if (p.id === "wat") p.detail.h = "We Are <em>Tours</em>"; p.title = proper(p.title.replace("idea pin: ", "")); const d = p.detail; if (p.badge) p.badge = proper(p.badge); if (d) { if (d.h) d.h = proper(d.h); if (d.p) d.p = proper(d.p); if (d.foot) d.foot = proper(d.foot); if (d.list) d.list = d.list.map(proper); } p.slides?.forEach((x) => { x.t = proper(x.t); x.k = proper(x.k); }); }
 const byId = Object.fromEntries(PINS.map((p) => [p.id, p]));
-const CHIPS = ["all", "apps", "coursework", "data", "research", "ai", "photos", "leadership", "code", "hardware", "fun", "hire"];
+const CHIPS = ["all", "apps", "data", "ai", "research", "coursework", "hardware", "leadership", "photos"];
 
 /* ═════════ pin faces ═════════ */
 const tex = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 function face(p) {
   if (p.img) return `<img src="${p.img}" alt="${tex(p.title)}" loading="lazy" onload="this.classList.add('ok')">${p.badge ? `<span class="badge">${p.badge}</span>` : ""}`;
   switch (p.kind) {
-    case "quote": return `<div class="face quote"><small>note to self</small><p>build things people actually use.</p><small>— jasmine</small></div>`;
     case "term": return `<div class="term" data-stop><div class="out"><span class="dim">jasmine@portfolio ~ %</span> whoami\njasmine jacobs · cs @ penn state\n<span class="dim">type help ↓</span>\n</div><form><span>›</span><input aria-label="terminal command" placeholder="help" autocomplete="off" spellcheck="false"></form></div>`;
     case "stat": return `<div class="face stat"><small>vulnerability records / week</small><div class="n" data-to="740000">0</div><div class="bar"><i></i></div><small>bny · summer ’26</small></div>`;
-    case "matrix": return `<div class="face matrix"><small>2×2 · entries in {0,1}</small><div class="row m"></div><div class="row v"></div><button class="pinbtn shuffle" data-stop>shuffle ↻</button><small class="tally">commuting pairs found: 0</small></div>`;
-    case "palette": return `<div class="face palette"><small>jasmine.palette</small><div class="sw">${[["#fffdf6", "jasmine"], ["#1f3a7a", "navy"], ["#fff3b0", "butter"], ["#b7dcff", "sky"], ["#d8ccff", "lilac"]].map(([c, n]) => `<button data-stop data-hex="${c}" style="background:${c}" aria-label="copy ${n} ${c}"><span>${c}</span></button>`).join("")}</div></div>`;
+    case "matrix": return `<div class="face matrix"><small>2×2 · entries in {0,1}</small><div class="row m"></div><div class="row v"></div><button class="pinbtn shuffle" data-stop>Shuffle ↻</button><small class="tally">commuting pairs found: 0</small></div>`;
     case "code": return `<div class="code"><pre><span class="c"># how often does AB = BA?</span>
 <span class="k">import</span> numpy <span class="k">as</span> np
 <span class="k">from</span> itertools <span class="k">import</span> product
@@ -735,14 +936,14 @@ hits = <span class="f">sum</span>((a@b == b@a).<span class="f">all</span>()
            <span class="k">for</span> a <span class="k">in</span> M <span class="k">for</span> b <span class="k">in</span> M)
 <span class="f">print</span>(hits, hits/<span class="n">256</span>)
 <span class="c"># → <span class="s">82 0.3203</span></span></pre></div>`;
-    case "check": return `<div class="face check"><small>currently nerding out on</small><div>${["ai agents", "raspberry pi 5", "numerical analysis", "the bloomberg terminal"].map((t) => `<label data-stop><input type="checkbox" checked> ${t}</label>`).join("")}</div></div>`;
-    case "music": return `<div data-stop style="background:#121212;border-radius:18px"><iframe class="spot" src="${SPOTIFY}" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify: Afro Jazz"></iframe></div>`;
+    case "dive": return diveUI();
+    case "valley": return `<div class="vm">${"<i></i>".repeat(6)}</div>`;
     case "gen": return `<div class="face gen" style="min-height:260px"><small>ai prototype</small><p>BNY<br>Connect</p><small>embeddings · built with devin</small></div>`;
     case "pi": return `<div class="face pi"><small>now building</small><div class="board"><span class="led"></span><i style="left:12px;top:12px;width:40px;height:28px"></i><i style="left:62px;top:14px;width:22px;height:22px;background:#333"></i><i style="left:12px;bottom:10px;width:120px;height:8px;background:#e8c33a"></i><i style="right:12px;bottom:12px;width:30px;height:26px"></i></div><b style="font-family:var(--display);font-size:22px;letter-spacing:-.03em">raspberry pi 5</b><small>status: it’s a surprise ✦</small></div>`;
     case "job": return `<div class="face job"${p.dark ? ' style="background:#111;color:#c6ff9a;border:0;font-family:var(--mono)"' : ""}><small>${p.job[1]}</small><h4>${p.job[0]}</h4><ul>${p.job[2].map((x) => `<li>${x}</li>`).join("")}</ul></div>`;
     case "classes": return `<div class="face classes"><small>penn state · cs + math minor</small><div class="tags">${["data structures & algorithms", "systems programming", "linear algebra", "probability", "databases", "digital design", "programming languages", "computer organization"].map((t) => `<span>${t}</span>`).join("")}</div></div>`;
-    case "story": return `<div class="story-face" style="background-image:url(${p.cover || p.slides[0].img})"><div class="bars">${p.slides.map(() => "<i></i>").join("")}</div><span class="tagp">▶ idea pin · ${p.slides.length} pages</span><b>${p.title.replace("idea pin: ", "")}</b></div>`;
-    case "chat": return `<div class="chat" data-stop><div class="hd"><i></i>jasmine.ai</div><div class="log"><div class="b bot">hi! i’m jasmine.ai 🌼 ask me about my projects, internships or research.</div></div><div class="sugg">${["what do you build?", "tell me about BNY", "are you job hunting?"].map((x) => `<button type="button">${x}</button>`).join("")}</div><form><input aria-label="ask jasmine.ai" placeholder="ask me something…" autocomplete="off"><button aria-label="send">↑</button></form></div>`;
+    case "story": return `<div class="story-face" style="background-image:url(${p.cover || p.slides[0].img})"><div class="bars">${p.slides.map(() => "<i></i>").join("")}</div><span class="tagp">▶ ${p.slides.length} pages</span><b>${p.title}</b></div>`;
+    case "chat": return `<div class="chat" data-stop><div class="hd"><i></i>jasmine.ai</div><div class="log"><div class="b bot">Hi, I’m jasmine.ai. Ask me about my projects, internships or research.</div></div><div class="sugg">${["What do you build?", "Tell me about BNY", "Are you job hunting?"].map((x) => `<button type="button">${x}</button>`).join("")}</div><form><input aria-label="ask jasmine.ai" placeholder="Ask me something…" autocomplete="off"><button aria-label="send">↑</button></form></div>`;
     case "sql": return `<div class="sql" data-stop><div class="hd"><i></i><i></i><i></i><span>we_are_tours / queries.sql</span></div><div class="qs"></div><div class="q"></div><pre></pre><span class="tech"></span></div>`;
     case "gh": return `<div class="gh"><div class="hd"><span class="dot"></span>live · github.com/nvmo0j<small>fetching…</small></div><div class="cal"></div><ul class="ev"><li>loading my latest pushes…</li></ul><ul class="repos"></ul><div class="foot"></div></div>`;
     case "game": return `<div class="game" data-stop><div class="gh1"><span>reaction game</span><span class="best"></span></div>
@@ -750,15 +951,14 @@ hits = <span class="f">sum</span>((a@b == b@a).<span class="f">all</span>()
       <div class="gmsg" aria-live="polite">hit react on green. never on red.</div>
       <button class="go">start</button><div class="modes"><button data-m="0" class="on">easy</button><button data-m="1">hard</button><b class="score">0</b></div></div>`;
     case "lexer": return `<div class="sql lexer" data-stop><div class="hd"><i></i><i></i><i></i><span>parser.py</span></div><div class="qs"></div><pre></pre><div class="toks"></div><div class="vd"></div></div>`;
-    case "hire": return `<div class="face hire" style="min-height:230px"><small>open to work</small><p>2027 new grad · <em>swe, data, ai</em></p><button class="pinbtn" style="color:var(--accent)">send me your board →</button></div>`;
   }
 }
 function pinEl(p, i, small) {
   const el = document.createElement("article");
   el.className = "pin" + (saved.has(p.id) ? " saved" : ""); el.dataset.id = p.id; el.tabIndex = 0;
   el.style.animationDelay = (small ? i * 30 : Math.min(i, 24) * 45) + "ms";
-  el.innerHTML = `<div class="card"${p.img ? ` style="background:${TINTS[i % TINTS.length]}"` : ""}>${face(p)}<div class="overlay${LITE.has(p.kind) ? " lite" : ""}"><span class="board-tag">${p.board} ▾</span><button class="save${saved.has(p.id) ? " on" : ""}">${saved.has(p.id) ? "saved" : "save"}</button><button class="mini heart" aria-label="like">♡</button><button class="mini share" aria-label="copy link">↗</button></div></div>
-    <div class="meta"><h3>${p.title}</h3>${small ? "" : `<div class="by"><img src="${G("avatar")}" alt="">jasmine jacobs</div>`}</div>`;
+  el.innerHTML = `<div class="card"${p.img ? ` style="background:${TINTS[i % TINTS.length]}"` : ""}>${face(p)}<div class="overlay${LITE.has(p.kind) ? " lite" : ""}"><span class="board-tag">${p.board} ▾</span><button class="save${saved.has(p.id) ? " on" : ""}">${saved.has(p.id) ? "Saved" : "Save"}</button><button class="mini heart" aria-label="like">♡</button><button class="mini share" aria-label="copy link">↗</button></div></div>
+    <div class="meta"><h3>${p.title}</h3></div>`;
   wire(el, p);
   return el;
 }
@@ -769,17 +969,17 @@ let order = PINS.map((p) => p.id), chip = "all", tagFilter = null;
 /* filters: one at a time (chip, #tag or board) plus search; home, the logo and browser Back clear them all */
 function clearFilters() { q.value = ""; chip = "all"; tagFilter = boardFilter = null; }
 function syncFilters() {
-  const label = tagFilter ? "#" + tagFilter : boardFilter ? "board: " + boardFilter : "";
-  $("#bfilter span").textContent = label; $("#bfilter").classList.toggle("on", !!label);
+  const label = tagFilter ? "#" + tagFilter : boardFilter || "";
+  $("#wtitle").textContent = label || "Everything"; $("#wall").classList.toggle("one", !!boardFilter);
   $$(".chip").forEach((x) => x.classList.toggle("on", !label && x.dataset.c === chip)); filter();
 }
 function filterBy(kind, v) {
-  clearFilters(); kind === "tag" ? (tagFilter = v) : (boardFilter = v); setView("created"); syncFilters();
-  history.pushState(null, "", location.pathname); $("#chips").scrollIntoView({ behavior: "smooth" });
+  clearFilters(); kind === "tag" ? (tagFilter = v) : (boardFilter = v); setView("wall"); syncFilters();
+  history.pushState(null, "", location.pathname); jump("#wall");
 }
 function goHome(scroll = true) {
-  closePin(true); closeStory(true); openBoard(false); clearFilters(); setView("created");
-  order = PINS.map((p) => p.id); $$(".tab").forEach((x) => x.classList.toggle("on", x.dataset.tab === "home"));
+  closePin(true); closeStory(true); openBoard(false); clearFilters(); setView("home");
+  order = PINS.map((p) => p.id); 
   render(); syncFilters(); if (location.hash) history.replaceState(null, "", location.pathname);
   if (scroll) scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
 }
@@ -800,26 +1000,25 @@ function filter() {
 }
 $("#chips").innerHTML = CHIPS.map((c) => `<button class="chip${c === "all" ? " on" : ""}" data-c="${c}">${c}</button>`).join("");
 $("#chips").onclick = (e) => { const b = e.target.closest(".chip"); if (!b) return; const c = b.dataset.c === chip ? "all" : b.dataset.c; clearFilters(); chip = c; syncFilters(); };
-$("#logo").onclick = $("#eall").onclick = () => goHome();
+$("#logo").onclick = () => goHome();
+$("#eall").onclick = () => { clearFilters(); syncFilters(); };
 addEventListener("popstate", () => { if (!location.hash) goHome(false); });
 q.addEventListener("input", filter);
-addEventListener("keydown", (e) => { if (e.key === "/" && document.activeElement.tagName !== "INPUT" && !document.activeElement.isContentEditable) { e.preventDefault(); q.focus(); } });
+addEventListener("keydown", (e) => { if (e.key === "/" && document.activeElement.tagName !== "INPUT" && !document.activeElement.isContentEditable) { e.preventDefault(); if (!document.body.classList.contains("walled")) $("#seeall").click(); q.focus({ preventScroll: true }); } });
 (() => { // rotating search placeholder
-  const ideas = ["swift", "data pipelines", "AB = BA", "girls who code", "raspberry pi", "hire"]; let k = 0;
-  const set = () => (q.placeholder = `search jasmine’s pins… try “${ideas[k++ % ideas.length]}”`); set(); setInterval(set, 2600);
+  const ideas = ["Swift", "data", "AB = BA", "SQL", "Raspberry Pi"]; let k = 0;
+  const set = () => (q.placeholder = `Try “${ideas[k++ % ideas.length]}”`); set(); setInterval(set, 2600);
 })();
-$('[data-tab="home"]').onclick = () => goHome();
-$('[data-tab="shuffle"]').onclick = () => { goHome(); order = [...order].sort(() => Math.random() - .5); render(); toast("fresh shuffle ✦"); };
 
 /* ═════════ saving + your board ═════════ */
 const saved = new Set(store.get("saved", []));
 function toggleSave(p, el, fromBtn) {
   const was = saved.has(p.id);
   was ? saved.delete(p.id) : saved.add(p.id); store.set("saved", [...saved]);
-  $$(`.pin[data-id="${p.id}"]`).forEach((x) => { x.classList.toggle("saved", !was); const s = $(".save", x); s.classList.toggle("on", !was); s.textContent = was ? "save" : "saved"; });
-  $$(`[data-save="${p.id}"]`).forEach((b) => (b.textContent = was ? "save" : "saved", b.classList.toggle("dark", !was), b.classList.toggle("red", was)));
+  $$(`.pin[data-id="${p.id}"]`).forEach((x) => { x.classList.toggle("saved", !was); const s = $(".save", x); s.classList.toggle("on", !was); s.textContent = was ? "Save" : "Saved"; });
+  $$(`[data-save="${p.id}"]`).forEach((b) => (b.textContent = was ? "Save" : "Saved", b.classList.toggle("dark", !was), b.classList.toggle("red", was)));
   drawCount(!was); drawBoard();
-  if (!was) { pop(1 + saved.size * .04); fly(el, p); toast(`saved to “${$("#bname").textContent}”`); if (saved.size === 5) setTimeout(() => { confetti(); toast("5 pins! send me your board? 💌"); }, 700); }
+  if (!was) { pop(1 + saved.size * .04); fly(el, p); toast(`saved to “${$("#bname").textContent}”`); if (saved.size === 5) setTimeout(() => { confetti(); toast("That’s 5! Send me your bag?"); }, 700); }
 }
 function fly(el, p) {
   if (reduce || !el) return;
@@ -834,14 +1033,14 @@ function fly(el, p) {
 function drawCount(bump) { const c = $("#count"); c.textContent = saved.size; if (bump) { c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); } }
 function drawBoard() {
   const items = [...saved].map((id) => byId[id]).filter(Boolean);
-  $("#bsub").textContent = `${items.length} pin${items.length === 1 ? "" : "s"} · tap the title to rename it`;
+  $("#bsub").textContent = `${items.length} project${items.length === 1 ? "" : "s"} · tap the title to rename it`; drawTote(items);
   $("#dgrid").innerHTML = items.length ? items.map((p) => `<div class="it">${thumb(p) ? `<img src="${thumb(p)}" alt="">` : `<div class="t" style="background:var(--accent-soft)">${p.title}</div>`}<button data-rm="${p.id}" aria-label="remove">✕</button></div>`).join("")
-    : `<div class="dempty" style="column-span:all">your board is empty.<br>hover any pin and hit <b style="color:var(--accent)">save</b>.</div>`;
+    : `<div class="dempty" style="column-span:all">Your bag is empty.<br>Hover any project and hit <b style="color:var(--accent)">Save</b>.</div>`;
   const tags = new Set(items.flatMap((p) => p.tags));
   const sug = PINS.filter((p) => !saved.has(p.id) && p.kind !== "music").map((p) => [p, p.tags.filter((t) => tags.has(t)).length])
     .filter(([, n]) => !items.length || n > 0).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([p]) => p);
-  $("#sugg2").innerHTML = sug.length ? `<h4>${items.length ? "more pins like yours" : "start with these"}</h4><div class="row">${sug.map((p) => `<button data-add="${p.id}"><div class="th">${tile(p)}</div>${p.title}</button>`).join("")}</div>` : "";
-  $("#send").href = `mailto:${EMAIL}?subject=${encodeURIComponent("my board: " + $("#bname").textContent)}&body=${encodeURIComponent("hi jasmine! i made a board from your portfolio:\n\n" + (items.map((p) => "• " + p.title.replace(/[✦💜🌼😅]/g, "").trim()).join("\n") || "(empty, but hi!)") + "\n\n")}`;
+  $("#sugg2").innerHTML = sug.length ? `<h4>${items.length ? "You might also like" : "Start with these"}</h4><div class="row">${sug.map((p) => `<button data-add="${p.id}"><div class="th">${tile(p)}</div>${p.title}</button>`).join("")}</div>` : "";
+  $("#send").href = `mailto:${EMAIL}?subject=${encodeURIComponent("My bag: " + $("#bname").textContent)}&body=${encodeURIComponent("Hi Jasmine! I filled a bag from your portfolio:\n\n" + (items.map((p) => "• " + p.title.replace(/[✦💜🌼😅]/g, "").trim()).join("\n") || "(empty, but hi!)") + "\n\n")}`;
 }
 const openBoard = (on) => { $("#drawer").classList.toggle("on", on); $("#dscrim").classList.toggle("on", on); document.body.classList.toggle("locked", on || !!$(".scrim")); };
 $("#boardbtn").onclick = () => openBoard(true);
@@ -850,7 +1049,6 @@ $("#dgrid").onclick = (e) => { const b = e.target.closest("[data-rm]"); if (b) t
 $("#clear").onclick = () => { [...saved].forEach((id) => toggleSave(byId[id])); };
 $("#bname").addEventListener("input", drawBoard);
 $("#bname").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
-$("#follow").onclick = (e) => { const b = e.currentTarget, on = b.textContent === "follow"; b.textContent = on ? "following ✓" : "follow"; b.classList.toggle("red", !on); b.classList.toggle("dark", on); if (on) { confetti(b.getBoundingClientRect()); pop(1.4); toast("you’re following jasmine ✿"); } };
 
 /* ═════════ pin wiring: open, heart, share, inline toys ═════════ */
 function wire(el, p) {
@@ -873,6 +1071,7 @@ function liveBits(root) {
   $$(".gh", root).forEach(ghBits);
   $$(".game", root).forEach(gameBits);
   $$(".lexer", root).forEach(lexBits);
+  $$(".dive", root).forEach(diveBits);
   // terminal
   $$(".term", root).forEach((t) => { const out = $(".out", t), inp = $("input", t);
     t.onclick = () => inp.focus({ preventScroll: true });
@@ -888,8 +1087,6 @@ function liveBits(root) {
       $(".v", m).innerHTML = `AB ${matH(mul(A, B))} BA ${matH(mul(B, A))} <span class="verdict ${ok ? "yes" : "no"}">${ok ? "✓ commute" : "✗ nope"}</span>`;
       return ok; };
     roll(); $(".shuffle", m).onclick = () => { if (roll()) { found++; pop(1.6); } else pop(.7); $(".tally", m).textContent = `commuting pairs found: ${found}`; }; });
-  // palette
-  $$(".palette [data-hex]", root).forEach((b) => (b.onclick = () => { navigator.clipboard?.writeText(b.dataset.hex).catch(() => {}); toast(`copied ${b.dataset.hex}`); pop(1.2); }));
   // stat counter when it scrolls into view
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target);
     const n = $(".n", e.target), to = +n.dataset.to, t0 = performance.now(); $(".bar i", e.target).style.width = "86.9%";
@@ -923,22 +1120,21 @@ function openPin(id, keepHash) {
   let media;
   if (d.media === "phone") media = `<div class="stage"><div class="phone"><div class="phone-front"><div class="screen"><div class="island"></div><div class="track">${[1, 2, 3, 4, 5, 6].map((i) => `<img src="${RR(i)}" alt="Rider Report screen ${i}" draggable="false">`).join("")}</div><div class="glare"></div></div></div><div class="phone-back"><div class="cam"><i></i><i></i><i></i></div><img src="assets/rider-report/icon.png" alt=""></div></div><div class="pctrl"><button class="prev" aria-label="previous screen">‹</button><div class="pdots"></div><button class="next" aria-label="next screen">›</button><button class="flip">flip ↻</button></div><div class="hint">swipe the screen · drag the frame to spin it</div></div>`;
   else if (d.media === "lab") media = `<div class="lab"><div class="pick"><div><span class="l">A</span><div class="mg" data-w="A"></div></div><div><span class="l">B</span><div class="mg" data-w="B"></div></div></div><div class="result"></div><div class="big" id="pct">?</div><div class="meter"><i></i></div><div class="runstat">pick two, or run them all</div><div style="text-align:center;margin-top:12px"><button class="btn red runall">▶ run all 256 pairs</button></div></div>`;
-  else if (d.media === "music") media = `<iframe class="spot" src="${SPOTIFY}" height="380" style="max-width:440px" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify: Afro Jazz"></iframe>`;
   else if (d.media === "deck") media = `<div class="deck"><div class="deck-big"><img alt="Rider Report pitch deck slide" draggable="false"><button class="dprev" aria-label="previous slide">‹</button><button class="dnext" aria-label="next slide">›</button></div><div class="deck-cap"></div><div class="deck-strip"></div></div>`;
   else if (p.img) media = `<img src="${p.img}" alt="${tex(p.title)}">`;
   else media = `<div style="width:100%;max-width:420px">${face(p)}</div>`;
   const related = PINS.filter((x) => x.id !== p.id && x.id !== p0.id && (x.rel === p.id || p.rel === x.id || x.tags.some((t) => p.tags.includes(t)))).slice(0, 8);
   scrim.innerHTML = `<button class="close" aria-label="close">←</button><button class="navp l" aria-label="previous pin">‹</button><button class="navp r" aria-label="next pin">›</button>
     <div class="closeup"><div class="media${d.video || d.extra ? " stack" : ""}">${media}${d.extra ? `<img src="${d.extra}" alt="${tex(d.extraAlt)}">` : ""}${d.video ? `<video class="vid" src="${d.video}" poster="${d.poster}" controls muted playsinline preload="none" aria-label="${tex(p.title)}: video of the real board"></video>` : ""}</div>
-      <div class="info"><div class="bar"><button class="icon hrt" aria-label="like">♡</button><button class="icon shr" aria-label="copy link">↗</button><span class="sp"></span><span style="font-weight:600;font-size:14px">${p.board} ▾</span><button class="btn ${saved.has(p.id) ? "dark" : "red"}" data-save="${p.id}">${saved.has(p.id) ? "saved" : "save"}</button></div>
+      <div class="info"><div class="bar"><button class="icon hrt" aria-label="like">♡</button><button class="icon shr" aria-label="copy link">↗</button><span class="sp"></span><span style="font-weight:600;font-size:14px">${p.board} ▾</span><button class="btn ${saved.has(p.id) ? "dark" : "red"}" data-save="${p.id}">${saved.has(p.id) ? "Saved" : "Save"}</button></div>
         <h2>${d.h}</h2><p>${d.p}</p>
         ${d.stats ? `<div class="stats">${d.stats.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("")}</div>` : ""}
         ${d.list ? `<ul>${d.list.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
         ${d.links ? `<div style="display:flex;gap:8px;flex-wrap:wrap">${d.links.map(([t, h], i) => `<a class="btn ${i ? "" : "dark"}" href="${h}" ${h.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${t}</a>`).join("")}</div>` : ""}
         ${d.foot ? `<p style="font-size:13px;color:var(--muted)">${d.foot}</p>` : ""}
         <div class="tags">${p.tags.map((t) => `<button data-tag="${t}">#${t}</button>`).join("")}</div>
-        <div class="who"><img src="${G("avatar")}" alt=""><div class="sp"><b>Jasmine Jacobs</b><small>cs @ penn state · ’27</small></div><a class="btn" href="mailto:${EMAIL}">message</a></div></div></div>
-    ${related.length ? `<section class="more"><h3>more like this</h3><div class="grid"></div></section>` : ""}`;
+        <div class="who"><img src="${G("avatar")}" alt=""><div class="sp"><b>Jasmine Jacobs</b><small>CS, Penn State ’27</small></div><a class="btn" href="mailto:${EMAIL}">Message</a></div></div></div>
+    ${related.length ? `<section class="more"><h3>Related</h3><div class="grid"></div></section>` : ""}`;
   document.body.appendChild(scrim); document.body.classList.add("locked");
   if (related.length) { const g = $(".more .grid", scrim); related.forEach((r, i) => g.appendChild(pinEl(r, i, true))); liveBits(g); }
   liveBits($(".media", scrim));
@@ -1016,26 +1212,23 @@ function lab(w) {
 
 /* ═════════ boards tab ═════════ */
 const TINTS = ["#f3e9e4", "#e8eef6", "#efe9f7", "#f6f1e1", "#e7f2ea"];
-const LITE = new Set(["term", "chat", "matrix", "music", "palette", "check", "sql", "gh", "game", "lexer"]);
+const LITE = new Set(["dive", "term", "chat", "matrix", "sql", "gh", "game", "lexer"]);
 const thumb = (p) => p.img || p.cover || p.slides?.find((x) => x.img)?.img || null;
 let boardFilter = null, curPin = null;
 const MONO = "font-family:var(--mono)", SERIF = "font-family:var(--serif)", DISP = "font-family:var(--display);font-weight:700";
 const TILE = {
   term: ["#111", "#c6ff9a", `<span style="${MONO};font-size:24px">&gt;_</span>`],
   chat: ["#e3e9f6", "#1f3a7a", `<b style="font-size:13px">ask me ↑</b>`],
-  quote: ["#fff3b0", "#111", `<span style="${SERIF};font-size:19px;line-height:.95">build things<br>people use</span>`],
   stat: ["#b7dcff", "#0d2a57", `<span style="${DISP};font-size:22px">740K+</span>`],
   matrix: ["#d8ccff", "#2c1a6b", `<span style="${MONO};font-size:13px">[1 0]<br>[0 1]</span>`],
-  palette: ["linear-gradient(90deg,#fffdf6 20%,#1f3a7a 20% 40%,#fff3b0 40% 60%,#b7dcff 60% 80%,#d8ccff 80%)", "", ""],
   code: ["#1d1f27", "#ff8fb8", `<span style="${MONO};font-size:12px">import<br>numpy</span>`],
-  check: ["#fff", "#1f3a7a", `<b style="font-size:12px;line-height:1.5">☑ ai agents<br>☑ pi 5</b>`],
-  music: ["#121212", "#1db954", `<span style="font-size:26px">♪</span>`],
   gen: ["linear-gradient(135deg,#cfe8ff,#ffd3e4)", "#1d3c8a", `<span style="${SERIF};font-style:italic;font-size:21px;line-height:.9">BNY<br>Connect</span>`],
+  dive: ["linear-gradient(160deg,#2c4a58,#1b2730)", "#fff", `<b style="font-size:13px">daily<br>dives ✿</b>`],
+  valley: ["#dff0e1", "#0f3a1f", `<b style="font-size:13px">6 tables</b>`],
   pi: ["#b9f0b0", "#14421a", `<b style="font-size:15px">pi 5 ✦</b>`],
   classes: ["#fff6ec", "#111", `<b style="font-size:11.5px;line-height:1.4">dsa · systems<br>linear algebra</b>`],
   game: ["#0c3b2a", "#7dffb0", `<span style="font-size:24px;letter-spacing:4px">●<span style="color:#ff5f57">●</span></span>`],
   lexer: ["#0f1730", "#7aa2ff", `<span style="${MONO};font-size:12px">VAR ID<br>COLON</span>`],
-  hire: ["#1f3a7a", "#fff", `<span style="${DISP};font-size:18px">’27 ✦</span>`],
 };
 function tile(p, big) {
   const src = thumb(p);
@@ -1044,19 +1237,154 @@ function tile(p, big) {
   if (p.kind === "job") [bg, fg, html] = p.dark ? ["#111", "#c6ff9a", `<span style="${MONO};font-size:13px">SDI · IT</span>`] : ["#fff", "#111", `<b style="font-size:12px">everyone<br>can code</b>`];
   return `<span style="background:${bg};color:${fg};text-align:center;${big ? "font-size:1.25em" : ""}">${html}</span>`;
 }
-function drawBoards() {
-  const names = [...new Set(PINS.map((p) => p.board))];
-  $("#boards").innerHTML = names.map((b) => {
-    const ps = PINS.filter((p) => p.board === b), seen = new Set();
-    const pick = [...ps].sort((x, y) => !!thumb(y) - !!thumb(x)).filter((p) => { const k = thumb(p) || p.id; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 3);
-    const cells = [0, 1, 2].map((k) => pick[k] ? tile(pick[k], k === 0) : `<span style="background:${["#e3e9f6", "#efe8ff", "#fff3b0"][k]}"></span>`).join("");
-    return `<button class="bcard" data-b="${b}"><div class="cover">${cells}</div><h3>${b}</h3><small>${ps.length} pin${ps.length > 1 ? "s" : ""}</small></button>`;
-  }).join("");
+/* ═════════ the record player: Spotify's own player, loaded only when someone presses play ═════════ */
+const SONG = "spotify:track:5DEWBa30s1GDbSTGAT9Wra"; // Afro Jazz - slowed, by фрози and 33nimb
+let tuck = 0, stuck = false, tuneOn = false, spot = null, asked = false;
+const tuneSay = (t) => ($("#tune small").textContent = t);
+function tuneSet(on) { if (on === tuneOn) return; tuneOn = on; clearTimeout(tuck); if (on) tuck = setTimeout(() => $("#tune").classList.remove("show"), 5000); else $("#tune").classList.remove("show"); $("#tune").classList.toggle("on", on); $("#tune .tbtn").setAttribute("aria-label", (on ? "Pause" : "Play") + " Afro Jazz"); $("#tune em").textContent = on ? "Pause" : "Play"; tuneSay(on ? "Pause music" : "Play music"); $$(".dive").forEach((d) => { d.classList.toggle("off", !on); d.draw?.(); }); }
+function tune() {
+  if (stuck) { $("#tune").classList.toggle("show"); return; } // iPhones only start sound from the card itself
+  if (spot) { const want = !tuneOn; spot.togglePlay(); if (want) setTimeout(() => tuneOn || $("#tune").classList.add("show"), 2500); return; }
+  $("#tune").classList.add("show");
+  if (asked) return; asked = true; tuneSay("Loading");
+  const fail = () => { if (spot) return; asked = false; $("#tune").classList.remove("show"); tuneSay("Play music"); window.onSpotifyIframeApiReady = null; toast("Spotify didn’t load. Try again?"); }, late = setTimeout(fail, 12000);
+  window.onSpotifyIframeApiReady = (api) => api.createController($("#tslot"), { uri: SONG, width: "100%", height: 80 }, (c) => {
+    let heard = false, again = 0; // the clip starts over when it ends
+    c.addListener("ready", () => { if (spot) return; clearTimeout(late); spot = c; c.play(); setTimeout(() => { if (heard) return; stuck = true; tuneSay("Press play on the card"); toast("Press play on the Spotify card ♪"); }, 3000); });
+    c.addListener("playback_update", ({ data: d }) => { if (!d.isPaused && !d.isBuffering) { heard = true; stuck = false; } const end = d.duration > 0 && d.position >= d.duration - 60; if (end && heard && Date.now() - again > 2500) { again = Date.now(); setTimeout(() => { c.seek(0); c.play(); }, 350); return; } if (!end) tuneSet(!d.isPaused); });
+  });
+  const s = document.createElement("script"); s.src = "https://open.spotify.com/embed/iframe-api/v1"; s.onerror = () => { clearTimeout(late); fail(); }; document.body.append(s);
 }
-function setView(v) { document.body.classList.toggle("view-boards", v === "boards"); $$(".ptabs button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); }
-$$(".ptabs button").forEach((b) => (b.onclick = () => setView(b.dataset.v)));
-$("#boards").onclick = (e) => { const c = e.target.closest(".bcard"); if (!c) return; filterBy("board", c.dataset.b); };
-$("#bclear").onclick = () => { clearFilters(); syncFilters(); };
+window.tune = tune; $("#tune .tbtn").onclick = tune;
+
+function drawFolders() { $("#seeall").textContent = `See all ${PINS.length} projects`; }
+function setView(v) { document.body.classList.toggle("walled", v === "wall"); }
+$("#seeall").onclick = () => { clearFilters(); setView("wall"); syncFilters(); history.pushState(null, "", location.pathname); jump("#wall"); };
+$("#wback").onclick = () => { goHome(false); go("play"); };
+const jump = (sel) => $(sel).scrollIntoView({ behavior: "instant", block: "start" });
+function go(id) { if (document.body.classList.contains("walled") && id !== "contact") goHome(false); $("#" + id).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }
+$$("[data-to]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); go(a.dataset.to); }));
+
+/* ═════════ the work: six open folders, stacked ═════════ */
+const MATS = Array.from({ length: 16 }, (_, i) => [i >> 3 & 1, i >> 2 & 1, i >> 1 & 1, i & 1]);
+const mprod = (a, b) => [a[0] * b[0] + a[1] * b[2], a[0] * b[1] + a[1] * b[3], a[2] * b[0] + a[3] * b[2], a[2] * b[1] + a[3] * b[3]].join();
+const mxs = () => `<div class="mxs" role="img" aria-label="A 16 by 16 grid with the 82 commuting pairs filled in">${MATS.map((a, i) => MATS.map((b, j) => `<i data-m="${i},${j}"${mprod(a, b) === mprod(b, a) ? ' class="on"' : ""}></i>`).join("")).join("")}</div>`;
+const dots = (n, on) => Array.from({ length: n }, (_, i) => `<i${i < on ? ' class="on"' : ""}></i>`).join("");
+const net = () => { const P = [[60, 70], [170, 40], [120, 150], [250, 110], [330, 50], [300, 190], [200, 230], [70, 240], [380, 140], [390, 250]], E = [[0, 2], [1, 3], [2, 6], [3, 4], [5, 8], [6, 7], [5, 9], [3, 5]];
+  return `<svg class="net" viewBox="30 15 390 260" aria-hidden="true">${E.map(([a, b]) => `<path d="M${P[a]}L${P[b]}"/>`).join("")}${P.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${[17, 13, 21, 15][i % 4]}"/>`).join("")}</svg>`; };
+const WORK = [
+  { id: "rider", tab: "Rider Report", s: "Rider", c: "#2f62d0", t: "#fff", role: "Everyone Can Code Chicago, 2024–25", h: "Rider Report", p: "An iOS app where Chicago train riders share live, anonymous safety reports. I built the real-time map and Live Reports in SwiftUI and Firestore.", n: [["5.0★", "on the App Store"], ["50+", "current users"], ["−25%", "app crashes"]], b: "See the app", x: ["App Store ↗", "https://apps.apple.com/us/app/rider-report-a-cta-train-app/id6738873627"],
+    art: () => [3, 2, 1].map((i) => `<span class="ph"><img src="${RR(i)}" alt="Rider Report screen"></span>`).join("") },
+  { id: "story-bny", tab: "BNY data", s: "BNY", c: "#14285a", t: "#fff", role: "BNY internship, summer 2026", h: "740K records, cleaned weekly", p: "I built a weekly pipeline that cleans and validates vulnerability records, then a framework that separates what can simply be patched from what needs an engineer.", n: [["740K+", "records"], ["86.9%", "patchable"], ["−24,280", "off the backlog"]], b: "See the story",
+    art: () => `<div class="bigd" role="img" aria-label="87 of 100 dots filled, for 86.9% patchable">${dots(100, 87)}</div><button class="conn" data-open="conn">${net()}<b>BNYConnect</b><small>An AI prototype that introduces coworkers with shared interests and goals.</small></button>` },
+  { id: "dive", tab: "Daily Dive", s: "Dive", c: "#8fd3dc", t: "#0d3340", role: "Building now, in Swift", h: "Daily Dive", p: "My first Mac app. One click on the menu bar opens my daily games, next to a record player for whatever I’m listening to. The popup and game buttons work; the record player is next.", n: [["1", "click to play"], ["4", "daily games"], ["0", "accounts needed"]], b: "Read about it",
+    art: () => `<div class="dwrap">${diveUI()}</div>` },
+  { id: "matrix", tab: "AB = BA", s: "AB=BA", c: "#cbb9f7", t: "#24145c", role: "Math research, Penn State", h: "How often does AB = BA?", p: "I tested every pair of 2×2 binary matrices in Python. Each square is one pair, and the navy ones commute. Pick a square to see its matrices.", n: [["256", "pairs"], ["82", "commute"], ["32.03%", "of the time"]], b: "Run it yourself",
+    art: () => `${mxs()}<div class="rd" aria-live="off">A = [0 0 / 0 0]  B = [0 0 / 0 0]\nThey commute</div><button class="pol" data-open="present"><img src="${G("presenting-research")}" alt="Explaining the research poster to another student"></button>` },
+  { id: "wat", tab: "We Are Tours", s: "Tours", c: "#ffd670", t: "#3d2a00", role: "Database Management, Penn State", h: "We Are Tours", p: "A fully normalized database for a tour company, with a Java app that recommends trips. Pick a question to watch the real query write itself.", n: [["15", "tables"], ["3NF", "normalized"], ["10", "SQL queries"]], b: "See the database",
+    art: () => `<div class="scm"><img src="assets/coursework/we-are-tours-schema.png" alt="We Are Tours database schema"></div><div class="live">${face(byId.sql)}</div>` },
+  { id: "game", tab: "Reaction game", s: "Game", c: "#a6dcae", t: "#0f3a1f", role: "Digital Design, Penn State", h: "A game made of logic chips", p: "Hit react on green, never on red. I wired it on a breadboard, and this version plays by the same rules.", n: [["3", "JK flip-flops"], ["8", "states"], ["0", "lines of code"]], b: "See the real board",
+    art: () => `<div class="brd"><img src="assets/coursework/reaction-game.jpg" alt="The reaction game on its breadboard"></div><div class="live">${face(byId.game)}</div>` },
+];
+$("#stack").innerHTML = WORK.map((w, i) => `<article class="sheet" style="--i:${i};--c:${w.c};--t:${w.t}"><button class="tab" data-k="${i}" aria-label="${w.tab}">${matchMedia("(max-width:760px)").matches ? w.s : w.tab}</button><div class="sbody"><div class="txt"><span class="role">${w.role}</span><h3>${w.h}</h3><p>${w.p}</p><div class="nums">${w.n.map(([a, b]) => `<div><b>${a}</b><small>${b}</small></div>`).join("")}</div><div class="go2"><button class="btn" data-open="${w.id}">${w.b}</button>${w.x ? `<a class="btn" href="${w.x[1]}" target="_blank" rel="noopener">${w.x[0]}</a>` : ""}</div></div><div class="artb">${w.art()}</div></div></article>`).join("");
+const showSheet = (k) => { if (document.body.classList.contains("walled")) goHome(false); const st = $("#stack"), h = $(".sheet", st).offsetHeight; scrollTo({ top: st.getBoundingClientRect().top + scrollY + k * h - parseFloat(getComputedStyle($(".sheet", st)).top), behavior: reduce ? "auto" : "smooth" }); };
+document.addEventListener("click", (e) => { const o = e.target.closest("[data-open]"), k = e.target.closest("[data-k]"); if (o) openPin(o.dataset.open); else if (k) { pop(1.2); showSheet(+k.dataset.k); } });
+$("#stack .mxs").addEventListener("pointerover", (e) => { const m = e.target.dataset.m; if (!m) return; const [a, b] = m.split(",").map((i) => MATS[i]), s = (x) => `[${x[0]} ${x[1]} / ${x[2]} ${x[3]}]`; $(".rd").textContent = `A = ${s(a)}  B = ${s(b)}\n${mprod(a, b) === mprod(b, a) ? "They commute" : "They don’t commute"}`; });
+
+/* ═════════ Daily Dive, from my own design ═════════ */
+function diveUI() {
+  const I = { krillion: '<path d="M18 6c-7-3-13 1-13 7 0 4 3 6 7 6M9 12h6M12 19l5 2M12 19l5-2"/>', wordle: '<path d="M3 9h5v6H3zM9.500 9h5v6h-5zM16 9h5v6h-5z"/>', connections: '<path d="M7 7h10v10H7z"/><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>', sudoku: '<path d="M4 4h16v16H4zM9.300 4v16M14.700 4v16M4 9.300h16M4 14.700h16"/>' };
+  return `<div class="divebox" data-stop><div class="dive${tuneOn ? "" : " off"}"><div class="dh"><span>Daily dives ✿</span></div><button class="plr" aria-label="Play or pause the record"><span class="rec"></span><span class="arm"></span></button><div class="sng"><b>Afro Jazz</b><small>фрози, 33nimb</small></div><button class="pp" aria-label="Play or pause"></button>${[["krillion", "#FF8A75"], ["wordle", "#4CC9A4"], ["connections", "#A99BFF"], ["sudoku", "#6BB8FF"]].map(([n, c], i) => `<button class="gm${i ? "" : " done"}" style="top:${5.2 + i * 7.1}em" aria-pressed="${!i}"><i style="background:${c}"><svg viewBox="0 0 24 24">${I[n]}</svg></i><span><b>${n}</b><small>${i ? "" : "Played today"}</small></span><em><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></em></button>`).join("")}</div></div>`;
+}
+function diveBits(d) {
+  const pp = $(".pp", d), draw = d.draw = () => (pp.innerHTML = `<svg viewBox="0 0 24 24"><path d="${d.classList.contains("off") ? "M6 3l15 9-15 9z" : "M5 3h5v18H5zM14 3h5v18h-5z"}"/></svg>`); draw();
+  pp.onclick = $(".plr", d).onclick = () => tune();
+  $$(".gm", d).forEach((g) => (g.onclick = () => { const on = g.classList.toggle("done"); g.setAttribute("aria-pressed", on); $("small", g).textContent = on ? "Played today" : ""; pop(on ? 1.5 : .8); if ($$(".gm.done", d).length === 4) confetti(d.getBoundingClientRect()); }));
+}
+
+/* ═════════ skills. the outlined ones open the projects that use them ═════════ */
+{ const T = [["Languages", "#1f3a7a", "#fff", "-1.6deg", ["Python", "Swift", "Java", "SQL", "C/C++", "HTML"]], ["Data", "#ffd670", "#3d2a00", "1.2deg", ["pandas", "NumPy", "Qlik Sense", "Power Query", "Firestore", "MySQL", "Supabase"]], ["AI", "#f2a5bf", "#4a1026", "-.8deg", ["Devin", "Claude Code", "GitHub Copilot", "Hugging Face"]], ["Tools", "#a6dcae", "#0f3a1f", "1.5deg", ["Git", "Docker", "GitLab CI/CD", "Xcode", "Linux", "Figma"]]];
+  const FIND = { Python: "python", Swift: "swift", Java: "java", SQL: "sql", NumPy: "numpy", Firestore: "firestore", Devin: "devin", "GitLab CI/CD": "gitlab" };
+  $("#skills").innerHTML = T.map(([n, c, t, r, l]) => `<div class="tape" style="--c:${c};--t:${t};--r:${r}"><b>${n}</b>${l.map((s) => FIND[s] ? `<button data-find="${FIND[s]}">${s}</button>` : `<span>${s}</span>`).join("")}</div>`).join("");
+  $("#skills").onclick = (e) => { const b = e.target.closest("[data-find]"); if (!b) return; clearFilters(); q.value = b.dataset.find; setView("wall"); syncFilters(); history.pushState(null, "", location.pathname); jump("#wall"); }; }
+
+/* ═════════ beyond the work: photos drift a little with the cursor ═════════ */
+{ const S = [["ghc", "grace-hopper", "Grace Hopper ’24", 3, 5, 230, "4/5", -5], ["gwc", "gwc-psu", "Girls Who Code", 24, 0, 300, "4/3", 3], ["google", "google-nyc", "Google NYC", 52, 3, 260, "4/3", -3], ["spark", "spark-friends", "SPARK at Discover", 76, 9, 270, "1", 5], ["pitch", "rider-report-pitch", "Rider Report pitch", 1, 60, 290, "4/3", 4], ["present", "presenting-research", "Research day", 27, 69, 210, "1", -4], ["story-bny", "bny-orientation", "BNY orientation", 50, 72, 250, "4/3", 3], ["bean", "bean-chicago", "Chicago", 77, 58, 230, "4/5", -4]];
+  const b = $("#beyond"); b.insertAdjacentHTML("beforeend", S.map(([id, f, t, x, y, w, a, r], i) => `<button class="shot" data-open="${id}" style="--x:${x}%;--y:${y}%;--w:min(${w}px,${(w / 14).toFixed(1)}vw);--a:${a};--r:${r}deg;--k:${[14, -10, 18, -14, -16, 12, -12, 16][i]}"><img src="${G(f)}" alt="" loading="lazy"><span>${t}</span></button>`).join(""));
+  if (!reduce) b.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; const r = b.getBoundingClientRect(); b.style.setProperty("--mx", ((e.clientX - r.left) / r.width - .5) * 2); b.style.setProperty("--my", ((e.clientY - r.top) / r.height - .5) * 2); }); }
+
+/* ═════════ my badge swings when you pull it ═════════ */
+{ const l = $("#lany"); let a = 0, v = 0, grab = null, on = false, last = 0;
+  const step = (t) => { const dt = Math.min(.03, (t - last) / 1000 || .016); last = t; if (grab === null) { v += (-a * 26 - v * 1.5) * dt; a += v * dt; } l.style.transform = `rotate(${a}deg)`; if (grab !== null || Math.abs(a) + Math.abs(v) > .02) requestAnimationFrame(step); else on = false; };
+  const run = () => { if (!on) { on = true; last = performance.now(); requestAnimationFrame(step); } };
+  l.addEventListener("pointerdown", (e) => { if (reduce) return; grab = e.clientX; l.setPointerCapture(e.pointerId); run(); });
+  l.addEventListener("pointermove", (e) => { if (grab === null) return; const n = Math.max(-38, Math.min(38, -(e.clientX - grab) / 8)); v = (n - a) * 14; a = n; });
+  for (const n of ["pointerup", "pointercancel"]) l.addEventListener(n, () => (grab = null));
+  new IntersectionObserver((es) => { if (es[0].isIntersecting && !reduce && !on) { v = 34; run(); } }, { threshold: .3 }).observe(l); }
+
+/* ═════════ jasmine vines that grow over every seam ═════════ */
+$$(".seam").forEach((s) => { const flip = s.dataset.f === "1", at = (t) => [20 + t * 520, 78 + Math.sin(t * 9.500) * 26 + (1 - t) * 10]; let d = "M" + at(0); for (let i = 1; i <= 40; i++) d += "L" + at(i / 40).map((n) => n.toFixed(1));
+  const leaf = (t, up) => { const [x, y] = at(t); return `<g transform="translate(${x} ${y}) rotate(${up ? -50 : 130})"><path class="lf" style="--d:${t};--o:left center" d="M0 0C12-16 34-15 46 0 34 13 12 13 0 0"/></g>`; };
+  const bloom = (t, r, dy) => { const [x, y] = at(t); return `<g transform="translate(${x} ${y + dy}) scale(${r})"><g class="bl" style="--d:${t}">${[0, 72, 144, 216, 288].map((a) => `<path d="M0 0C-13-10-11-28 0-37 11-28 13-10 0 0" fill="#fffdf8" stroke="#d9cdee" stroke-width="1.600" transform="rotate(${a})"/>`).join("")}<circle r="6" fill="#f3bd3e"/></g></g>`; };
+  s.setAttribute("viewBox", "0 0 560 150"); s.innerHTML = `<g${flip ? ' transform="translate(560 0) scale(-1 1)"' : ""}><path class="st" pathLength="1" d="${d}"/>${leaf(.1, 1)}${leaf(.24, 0)}${leaf(.4, 1)}${leaf(.56, 0)}${leaf(.7, 1)}${leaf(.86, 0)}${bloom(.32, .8, -14)}${bloom(.62, 1.050, 12)}${bloom(.98, .72, 0)}</g>`;
+  new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { s.classList.add("in"); o.disconnect(); } }, { threshold: .4 }).observe(s); });
+
+/* ═════════ the hills: a few thousand blades of grass, drawn once ═════════ */
+const GRASS = { morning: [[176, 204, 140], [88, 142, 84]], afternoon: [[164, 208, 106], [68, 138, 66]], evening: [[190, 186, 128], [92, 116, 90]], night: [[126, 168, 146], [52, 98, 92]] };
+function drawHills() {
+  const [lo, hi] = GRASS[document.documentElement.dataset.sky] || GRASS.afternoon;
+  $$(".hills").forEach((c, ci) => { const W = c.clientWidth, H = c.clientHeight; if (!W) return; const D = Math.min(2, devicePixelRatio || 1); c.width = W * D; c.height = H * D; const x = c.getContext("2d"); x.scale(D, D); x.lineCap = "round";
+    let sd = 7 + ci * 31; const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647), hill = (k, u) => H * [.2, .34, .52][k] + Math.sin(u * [2.300, 3.100, 2][k] * 3 + [1, 4.200, 2.600][k] + ci * 2) * H * [.13, .12, .1][k];
+    for (let k = 0; k < 3; k++) { const top = (px) => hill(k, px / Math.max(W, 900)); x.beginPath(); x.moveTo(0, H); for (let px = 0; px <= W + 8; px += 8) x.lineTo(px, top(px)); x.lineTo(W, H); const g = x.createLinearGradient(0, H * .1, 0, H); const mixc = (t) => `rgb(${lo.map((v, i) => Math.round(v + (hi[i] - v) * t))})`; g.addColorStop(0, mixc(.05 + k * .12)); g.addColorStop(1, mixc(.6 + k * .2)); x.fillStyle = g; x.fill();
+      const R = 26; for (let r = 0; r < R; r++) for (let s = 0; s < 5; s++) { const dep = r / R; x.beginPath(); for (let i = 0, n = W / 5; i < n; i++) { const px = rnd() * W, py = top(px) + dep * H * .5 + rnd() * H * .025, len = 3 + (dep + k * .4) * 9 * (.6 + rnd()), patch = Math.sin(px * .008 + k * 2) + Math.sin(px * .021 + dep * 9); if ((patch > 0) !== (s > 2) && rnd() > .3) continue; x.moveTo(px, py); x.quadraticCurveTo(px + 1, py - len * .6, px + (rnd() - .35) * len * .7, py - len); }
+          x.strokeStyle = mixc(Math.max(-.12, Math.min(1.1, .12 + dep * .5 + k * .12 + (2 - s) * .13))); x.lineWidth = .7 + dep * .5; x.globalAlpha = .75; x.stroke(); } x.globalAlpha = 1; }
+    for (let i = 0, n = W / 34; i < n; i++) { const px = rnd() * W, y0 = hill(2, px / Math.max(W, 900)), dep = rnd(), py = y0 + 8 + dep * (H - y0), z = 1.800 + dep * 3.200; x.save(); x.translate(px, py); x.rotate(rnd() * 6); x.scale(1, .8); x.fillStyle = "#fffdf6"; for (let a = 0; a < 5; a++) { x.rotate(1.2566); x.beginPath(); x.ellipse(0, -z, z * .55, z, 0, 0, 7); x.fill(); } x.fillStyle = "#f3bd3e"; x.beginPath(); x.arc(0, 0, z * .5, 0, 7); x.fill(); x.restore(); } });
+}
+/* dotted lines from the computer to the projects around it */
+function drawWires() {
+  const st = $(".stagehand"); if (st.style.transform) return setTimeout(drawWires, 600); const h = $(".hero").getBoundingClientRect(), m = $(".case").getBoundingClientRect(); if (!h.width) return;
+  $(".wires").innerHTML = $$(".gad>span").map((g, i) => { const r = g.getBoundingClientRect(), left = i < 2, x0 = (left ? r.right - 4 : r.left + 4) - h.left, y0 = r.top + r.height * .45 - h.top, x1 = (left ? m.left + 6 : m.right - 6) - h.left, y1 = m.top + m.height * [.72, .5, .5, .72][i] - h.top, mx = (x0 + x1) / 2; return `<path d="M${x0} ${y0}C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}"/>`; }).join("");
+}
+let hw = 0; const relay = () => { drawWires(); if (innerWidth !== hw) { hw = innerWidth; drawHills(); } }; relay(); addEventListener("resize", relay); document.fonts?.ready.then(drawWires); addEventListener("load", drawWires);
+
+/* ═════════ the computer. intro.js draws its screen ═════════ */
+let skyNow = null;
+window.onSky = (t, name) => { $("#sky").innerHTML = `${window.pixelArt?.(["sunrise", "sun", "sunset", "moon"][t]) || ""}${name}`; document.documentElement.dataset.sky = name; if (skyNow !== name) { skyNow = name; drawHills(); } };
+
+/* the phone's status bar follows the page: sky at the top, paper below */
+{ let bar = document.querySelector('meta[name="theme-color"]'); const after = document.querySelector(".after"), root = document.documentElement;
+  if (!bar) { bar = document.createElement("meta"); bar.name = "theme-color"; document.head.append(bar); }
+  const tint = () => { if (!after || document.querySelector(".intro:not(.docked)")) return; if (!bar.isConnected) document.head.append(bar);
+    const dev = document.body.classList.contains("dev"), css = getComputedStyle(root);
+    const c = dev ? "#0a0f22" : css.getPropertyValue(after.getBoundingClientRect().top < 40 ? "--paper" : "--s1").trim();
+    if (c && bar.content !== c) { bar.content = c; document.body.style.background = dev ? "" : c; } };
+  addEventListener("scroll", tint, { passive: true }); new MutationObserver(tint).observe(root, { attributes: true, attributeFilter: ["data-sky", "class"] }); tint(); }
+let wtype = 0;
+window.onBlossom = (line, art) => { clearInterval(wtype); $("#wname").textContent = "blossom.txt"; $(".os .art").innerHTML = art; const w = $("#wtext"), t = proper(line); if (reduce) return void (w.textContent = t); let i = 0; w.textContent = ""; wtype = setInterval(() => { i += 2; w.textContent = t.slice(0, i); if (i >= t.length) clearInterval(wtype); }, 24); };
+$("#k1").onclick = () => { pop(1.3); window.jasmine?.pick(); };
+$("#k2").onclick = $("#sky").onclick = () => { pop(1); window.jasmine?.sky(); };
+$("#k3").onclick = () => { pop(.8); openPin(PINS[Math.floor(Math.random() * PINS.length)].id); };
+$("#slot").onclick = () => window.playIntro?.();
+
+/* ═════════ my name: script J, then pixel tiles that flip as the cursor passes ═════════ */
+const GLYPH = { a: ".####.|....##|.#####|##..##|##..##|.#####", s: ".#####|##....|.####.|....##|....##|#####.", m: "#########.|##..##..##|##..##..##|##..##..##|##..##..##|##..##..##", i: "##|##|##|##|##|##",
+  n: "#####.|##..##|##..##|##..##|##..##|##..##", e: ".####.|##..##|######|##....|##..##|.####.", c: ".#####|##....|##....|##....|##....|.#####", o: ".####.|##..##|##..##|##..##|##..##|.####.", b: "##....|##....|#####.|##..##|##..##|##..##|##..##|#####." };
+[["asmine", ".w1"], ["acobs", ".w2"]].forEach(([w, sel]) => {
+  let x = 17, out = `<text transform="translate(4.5 15.6) scale(.1)" font-size="190">J</text>`, dot = 0;
+  for (const ch of w) { const rows = GLYPH[ch].split("|"), top = 15.6 - rows.length; if (ch === "i") dot = x + 1; rows.forEach((r, y) => [...r].forEach((c, k) => { if (c === "#") out += `<rect x="${(x + k + .03).toFixed(2)}" y="${(top + y + .03).toFixed(2)}" width=".94" height=".94"/>`; })); x += rows[0].length + 1; }
+  if (dot) out += `<g transform="translate(${dot} 6.6)"><g class="dot">${[0, 72, 144, 216, 288].map((a) => `<ellipse cy="-1.25" rx=".72" ry="1.2" transform="rotate(${a})"/>`).join("")}<circle r=".6"/></g></g>`;
+  const box = $(sel); box.innerHTML = `<svg viewBox="0 0 ${x - 1} 22.5">${out}</svg>`; const svg = $("svg", box), W = x - 1;
+  const tiles = $$("rect", svg).map((e) => ({ e, x: +e.getAttribute("x"), y: +e.getAttribute("y") })), pink = () => (Math.random() < .5 ? "#f2a5bf" : "#8fa9de");
+  const flip = (t, d = 0) => { if (t.busy || reduce) return; t.busy = true; const f = pink(); t.e.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)", offset: .2 }, { transform: "scaleX(1)", fill: f, offset: .4 }, { transform: "scaleX(1)", fill: f, offset: .7 }, { transform: "scaleX(0)", offset: .85 }, { transform: "scaleX(1)" }], { duration: 760, delay: d }).onfinish = () => (t.busy = false); };
+  const at = (e) => { const r = svg.getBoundingClientRect(), k = W / r.width; return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
+  svg.addEventListener("pointermove", (e) => { const [a, b] = at(e); for (const t of tiles) if (Math.hypot(t.x - a, t.y - b) < 2) flip(t); });
+  svg.addEventListener("pointerdown", (e) => { const [a, b] = at(e); for (const t of tiles) flip(t, Math.hypot(t.x - a, t.y - b) * 12); });
+});
+
+/* the bag: things you saved, seen through frosted plastic */
+function drawTote(items) {
+  $("#tote").innerHTML = `<div class="stuff">${items.slice(-6).map((p, i) => `<span style="left:${[14, 44, 66, 28, 56, 8][i]}%;top:${[34, 26, 40, 56, 58, 58][i]}%;rotate:${[-12, 7, 14, 5, -8, 10][i]}deg">${tile(p)}</span>`).join("")}</div><div class="film"></div>`;
+}
 $("#sugg2").onclick = (e) => { const b = e.target.closest("[data-add]"); if (b) toggleSave(byId[b.dataset.add], b); };
 
 /* step through pins in the closeup (skips idea pins, which open their own viewer) */
@@ -1111,15 +1439,16 @@ const BRAIN = [
   [/hardware|breadboard|circuit|chip|game|270/, "for CMPEN 270 i built a reaction time game out of logic chips: a 3-bit counter, JK flip-flops and two LEDs, no code. there’s a playable version pinned here!"],
   [/grace|hopper|ghc|anita|conference/, "i went to the 2024 Grace Hopper Celebration as a fully funded AnitaB.org scholar ✦"],
   [/parser|compiler|lexer|461/, "i wrote a lexer, parser and type checker in Python for CMPSC 461. there’s a pin where you can watch it catch bad code."],
+  [/daily|dive|mac app|menu bar/, "i’m building Daily Dive, my first Mac app: click the menu bar and your daily games open, next to a record player. the game buttons already work!"],
   [/rider|app\b|ios|swift|cta|train/, "Rider Report! an iOS app for chicago CTA riders. i built the live map in SwiftUI + Firestore, and it’s 5.0★ on the App Store."],
-  [/bny|bank|pipeline|summer|intern/, "summer ’26 i interned at BNY in pittsburgh: a Python pipeline cleaning 740K+ vulnerability records a week, plus BNYConnect, an AI coworker-matching prototype."],
+  [/bny|bank|pipeline|summer|intern/, "summer ’26 i interned at BNY in pittsburgh: a weekly Python pipeline that cleaned 740K+ vulnerability records, plus BNYConnect, an AI coworker-matching prototype."],
   [/research|matrix|matrices|math|commut/, "i checked all 256 pairs of 2×2 binary matrices: only 32.03% commute. i guessed under 25%, so i was wrong in a fun way."],
   [/hire|hiring|job|hunt|role|resume|available|grad/, `yes! i’m looking for SWE, data and AI roles for 2027. email me at ${EMAIL} 💌`],
   [/girls who code|gwc|club|lead|president/, "i’m president of Girls Who Code at Penn State ✿ workshops, mentorship and a lot of pizza."],
   [/skill|language|stack|python|java|sql/, "python (pandas, numpy), swift/swiftui, java, c/c++ and sql, plus firebase, docker and gitlab ci/cd."],
   [/database|sql|tours|431|coursework|schema/, "for CMPSC 431W i designed We Are Tours: a 15-table 3NF database for a tour company, 10 SQL queries and a Java JDBC app. it’s on my github!"],
   [/school|penn|class|major|minor|study/, "CS major, math minor at Penn State. i graduate in May 2027."],
-  [/build|make|project|working on/, "i build things people actually use: a transit app, data pipelines, AI tools, and right now a ios menu bar project + hardwaree 👀"],
+  [/build|make|project|working on/, "i use data to look out for people: a transit safety app, data pipelines, AI tools, and right now Daily Dive, a Mac menu bar app"],
   [/\b(hi|hey|hello|yo)\b/, "hey! 🤗 what do you want to know?"],
 ];
 const scripted = (m) => (BRAIN.find(([re]) => re.test(m.toLowerCase())) || [, `good question! i’m the scripted version of me, so try rider report, BNY, my research or whether i’m job hunting. or ask the real me: ${EMAIL}`])[1];
@@ -1140,7 +1469,7 @@ function chatBits(c) {
     add("user", tex(msg)); hist.push({ role: "user", content: msg.slice(0, 600) });
     const t = add("bot", '<span class="typing"><i></i><i></i><i></i></span>');
     let reply = await remote(hist); if (!reply) { await sleep(reduce ? 0 : 700); reply = scripted(msg); }
-    t.textContent = reply; log.scrollTop = 1e6; hist.push({ role: "assistant", content: reply }); pop(1.3); busy = false;
+    t.textContent = reply = proper(reply); log.scrollTop = 1e6; hist.push({ role: "assistant", content: reply }); pop(1.3); busy = false;
   };
   $("form", c).onsubmit = (e) => { e.preventDefault(); const v = inp.value; inp.value = ""; ask(v); };
   $$(".sugg button", c).forEach((b) => (b.onclick = () => { ask(b.textContent); b.remove(); }));
@@ -1272,12 +1601,13 @@ const COMMANDS = () => [
   ["toggle dev mode", "</>", "dev", () => toggleDev()],
   ["flip through the pitch deck", "▶", "deck", () => openPin("pitch")],
   ["run all 256 matrix pairs", "∑", "lab", () => { openPin("matrix"); setTimeout(() => $(".scrim .runall")?.click(), 350); }],
-  ["type out a SQL query", "⌗", "sql", () => { closePin(true); const s = $('.pin[data-id="sql"]'); s?.scrollIntoView({ behavior: "smooth", block: "center" }); }],
-  ["home: show all pins", "⌂", "", () => goHome()],
+  ["type out a SQL query", "⌗", "sql", () => openPin("sql")],
+  ["home", "⌂", "", () => goHome()],
   ["play the reaction game", "●", "game", () => openPin("game")],
-  ["shuffle the pins", "✦", "", () => $('[data-tab="shuffle"]').click()],
-  ["open your board", "♡", "", () => openBoard(true)],
-  ["see all boards", "▦", "", () => { closePin(true); setView("boards"); $(".ptabs").scrollIntoView({ behavior: "smooth" }); }],
+  ["replay the intro", "✿", "intro", () => window.playIntro?.()],
+  ["open your bag", "♡", "", () => openBoard(true)],
+  ["see everything", "▦", "", () => { closePin(true); $("#seeall").click(); }],
+  ["change the sky", "☾", "sky", () => { goHome(); window.jasmine?.sky(); }],
   ["message jasmine", "✉", "email", () => openMsg()],
   ["copy email address", "⧉", "", () => { navigator.clipboard?.writeText(EMAIL).catch(() => {}); toast("copied " + EMAIL); }],
   ["open github", "↗", "", () => window.open("https://github.com/nvmo0j", "_blank", "noopener")],
@@ -1291,7 +1621,7 @@ function drawCmd() {
   cmdRows = (q ? all.map((c) => [c, fuzzy(q, c[0] + " " + c[2])]).filter(([, s]) => s >= 0).sort((a, b) => b[1] - a[1]).map(([c]) => c) : all).slice(0, 9);
   cmdSel = Math.min(cmdSel, Math.max(0, cmdRows.length - 1));
   cmdl.innerHTML = cmdRows.length ? cmdRows.map(([t, ic, hint], k) => `<button class="row${k === cmdSel ? " on" : ""}" data-k="${k}" role="option"><i>${tex(ic)}</i>${tex(t)}<small>${tex(hint)}</small></button>`).join("")
-    : `<div class="row" style="cursor:default">nothing matches “${tex(q)}”</div>`;
+    : `<div class="row" style="cursor:default">Nothing matches “${tex(q)}”</div>`;
 }
 function openCmd() { cmdk.hidden = false; cmdq.value = ""; cmdSel = 0; drawCmd(); cmdq.focus(); }
 function closeCmd() { cmdk.hidden = true; }
@@ -1337,7 +1667,10 @@ function confetti(r = { left: innerWidth / 2 - 40, top: innerHeight / 3, width: 
     document.body.appendChild(c); setTimeout(() => c.remove(), 1200); }
 }
 
-render(); drawCount(); drawBoard(); drawBoards();
+$(".g-mx").innerHTML = mxs(); $(".g-dive").innerHTML = diveUI(); diveBits($(".g-dive .dive")); $("#gdive b").onclick = () => showSheet(2); $("#gdive b").style.cursor = "pointer";
+render(); drawCount(); drawFolders(); drawBoard(); syncFilters();
+["chat", "parser", "gh"].forEach((id, i) => $("#pgrid").appendChild(pinEl(byId[id], i, true)));
+liveBits($("#stack")); liveBits($("#pgrid"));
 if (location.hash && byId[location.hash.slice(1)]) openPin(location.hash.slice(1), true);
 </script>
 </body>
